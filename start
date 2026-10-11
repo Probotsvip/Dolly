@@ -1,0 +1,15 @@
+#!/bin/bash
+python3 -c "
+import pytgcalls.mtproto.pyrogram_client as p
+path = p.__file__
+with open(path, 'r') as f:
+    c = f.read()
+target = 'chat_id = self.chat_id(data2[update.chat_id])'
+replacement = 'chat_id = self.chat_id(update.peer) if hasattr(update, \"peer\") else self.chat_id(data2[update.chat_id])'
+if target in c:
+    c = c.replace(target, replacement)
+    with open(path, 'w') as f:
+        f.write(c)
+    print('pytgcalls patched successfully')
+" || true
+python3 -m DOLLY
