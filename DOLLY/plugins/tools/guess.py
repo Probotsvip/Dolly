@@ -9,7 +9,7 @@ import html
 import random
 import re
 from pyrogram import filters
-from pyrogram.enums import ChatType
+from pyrogram.enums import ButtonStyle, ChatType
 from pyrogram.types import (
     CallbackQuery,
     InlineKeyboardButton,
@@ -480,40 +480,137 @@ async def guess_cancel_handler(client, message: Message):
         await message.reply_text(f"<blockquote>⚠️ {msg}</blockquote>")
 
 
-@app.on_message(filters.command(["guesshelp", "ghelp"]))
+def get_guess_help_keyboard(is_private: bool, chat_id: int = 0):
+    bot_username = getattr(app, "username", None) or "dollymusicbot"
+    add_bot_url = f"https://t.me/{bot_username}?startgroup=s&admin=delete_messages+manage_video_chats+pin_messages+invite_users"
+    if is_private:
+        return InlineKeyboardMarkup(
+            [
+                [
+                    InlineKeyboardButton(
+                        text="➕ ᴀᴅᴅ ᴍᴇ ᴛᴏ ʏᴏᴜʀ ɢʀᴏᴜᴘ",
+                        url=add_bot_url,
+                        style=ButtonStyle.SUCCESS,
+                    ),
+                ],
+                [
+                    InlineKeyboardButton(
+                        text="🏆 ɢʟᴏʙᴀʟ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ",
+                        callback_data="guess_help_global_lb",
+                        style=ButtonStyle.PRIMARY,
+                    ),
+                    InlineKeyboardButton(
+                        text="👤 ᴍʏ sᴛᴀᴛs",
+                        callback_data="guess_help_mystats",
+                        style=ButtonStyle.PRIMARY,
+                    ),
+                ],
+                [
+                    InlineKeyboardButton(
+                        text="📢 ᴜᴘᴅᴀᴛᴇs",
+                        url=config.SUPPORT_CHANNEL,
+                        style=ButtonStyle.PRIMARY,
+                    ),
+                    InlineKeyboardButton(
+                        text="💬 sᴜᴘᴘᴏʀᴛ",
+                        url=config.SUPPORT_CHAT,
+                        style=ButtonStyle.PRIMARY,
+                    ),
+                ],
+            ]
+        )
+    else:
+        return InlineKeyboardMarkup(
+            [
+                [
+                    InlineKeyboardButton(
+                        text="📊 sᴛᴀᴛᴜs",
+                        callback_data=f"guess_status_{chat_id}",
+                        style=ButtonStyle.PRIMARY,
+                    ),
+                    InlineKeyboardButton(
+                        text="🏆 ɢʀᴏᴜᴘ ʟʙ",
+                        callback_data=f"guess_lb_{chat_id}",
+                        style=ButtonStyle.PRIMARY,
+                    ),
+                ],
+                [
+                    InlineKeyboardButton(
+                        text="🌐 ɢʟᴏʙᴀʟ ʟʙ",
+                        callback_data="guess_help_global_lb",
+                        style=ButtonStyle.PRIMARY,
+                    ),
+                    InlineKeyboardButton(
+                        text="👤 ᴍʏ sᴛᴀᴛs",
+                        callback_data="guess_help_mystats",
+                        style=ButtonStyle.PRIMARY,
+                    ),
+                ],
+                [
+                    InlineKeyboardButton(
+                        text="➕ ᴀᴅᴅ ᴍᴇ ᴛᴏ ʏᴏᴜʀ ɢʀᴏᴜᴘ",
+                        url=add_bot_url,
+                        style=ButtonStyle.SUCCESS,
+                    ),
+                ],
+                [
+                    InlineKeyboardButton(
+                        text="📢 ᴜᴘᴅᴀᴛᴇs",
+                        url=config.SUPPORT_CHANNEL,
+                        style=ButtonStyle.PRIMARY,
+                    ),
+                    InlineKeyboardButton(
+                        text="💬 sᴜᴘᴘᴏʀᴛ",
+                        url=config.SUPPORT_CHAT,
+                        style=ButtonStyle.PRIMARY,
+                    ),
+                ],
+            ]
+        )
+
+
+@app.on_message(filters.command(["guesshelp", "ghelp", "gamehelp"]))
 async def guess_help_handler(client, message: Message):
-    help_text = """<blockquote>🎯 <b>ɴᴜᴍʙᴇʀ ɢᴜᴇssɪɴɢ ᴄʜᴀʟʟᴇɴɢᴇ — ʀᴜʟᴇs & ɢᴜɪᴅᴇ</b></blockquote>
+    is_private = (message.chat.type == ChatType.PRIVATE)
+    help_text = """<blockquote>🎯 <b>ɴᴜᴍʙᴇʀ ɢᴜᴇssɪɴɢ ᴄʜᴀʟʟᴇɴɢᴇ — ᴄᴏᴍᴘʟᴇᴛᴇ ɢᴜɪᴅᴇ</b> 🎯</blockquote>
 
-<blockquote>🎮 <b>ʜᴏᴡ ɪᴛ ᴡᴏʀᴋs</b>
-1. Start a game in any group using <code>/guess</code> (or <code>/guess 100</code>).
-2. The bot picks a secret random number between <b>1 and 50</b>.
-3. Every group member gets <b>5 independent tries</b> to guess the number.
-4. Send your number directly in the chat or use <code>/g &lt;number&gt;</code>.
-5. After every guess, the bot tells you if you need to aim <b>HIGHER ⬆️</b> or <b>LOWER ⬇️</b>!</blockquote>
+<blockquote>🎮 <b>ᴀʙᴏᴜᴛ ᴛʜᴇ ɢᴀᴍᴇ</b>
+A multiplayer guessing game where group members race to find a secret number using independent attempts and Higher / Lower hints!</blockquote>
 
-<blockquote>🏆 <b>sᴄᴏʀɪɴɢ sᴄʜᴇᴅᴜʟᴇ</b>
+<blockquote>💡 <b>ʜᴏᴡ ᴛᴏ ᴘʟᴀʏ</b>
+1. Start a game in any group with <code>/guess</code> (or custom range: <code>/guess 100</code>).
+2. Secret number is picked between <b>1 and 50</b>.
+3. Every group member gets <b>5 independent tries</b>.
+4. Send numbers directly (e.g. <code>27</code>) or use <code>/g 27</code>.
+5. Bot hints: <b>Aim HIGHER ⬆️</b> or <b>Aim LOWER ⬇️</b>.
+6. If your tries end, you are eliminated, but the secret number stays hidden until time ends!</blockquote>
+
+<blockquote>🏆 <b>sᴄᴏʀɪɴɢ sʏsᴛᴇᴍ</b>
 • <b>1sᴛ ᴛʀʏ</b> » <b>100 ᴘᴛs</b>
 • <b>2ɴᴅ ᴛʀʏ</b> » <b>80 ᴘᴛs</b>
 • <b>3ʀᴅ ᴛʀʏ</b> » <b>60 ᴘᴛs</b>
 • <b>4ᴛʜ ᴛʀʏ</b> » <b>40 ᴘᴛs</b>
 • <b>5ᴛʜ ᴛʀʏ</b> » <b>20 ᴘᴛs</b></blockquote>
 
-<blockquote>🛡️ <b>ғᴀɪʀ ᴘʟᴀʏ & ᴘʀɪᴠᴀᴄʏ</b>
-• If you run out of attempts, the answer is <b>never revealed</b> so other players can continue fairly!
-• Even when someone wins, the secret number stays hidden until the timer ends.
-• At the end of the round, the secret number and the winners leaderboard are revealed!</blockquote>
+<blockquote>✨ <b>sᴜʀᴘʀɪsᴇ ᴊᴀᴄᴋᴘᴏᴛ ᴇᴠᴇɴᴛs</b>
+Bot periodically spawns random surprise events in active groups with <b>2x Double Points (Up to 200 ᴘᴛs)</b> & a 30-minute timer!</blockquote>
 
-<blockquote>🎮 <b>ᴀᴠᴀɪʟᴀʙʟᴇ ᴄᴏᴍᴍᴀɴᴅs</b>
-• <code>/guess</code> — Start a challenge
-• <code>/g &lt;num&gt;</code> — Submit a guess
-• <code>/guessstatus</code> — View active game status
-• <code>/guessme</code> — View your personal score & tries
-• <code>/guesslb</code> — Group leaderboard
-• <code>/guesslb global</code> — Global rankings
-• <code>/guesscancel</code> — Cancel active challenge</blockquote>"""
+<blockquote>⌨️ <b>ᴀᴠᴀɪʟᴀʙʟᴇ ᴄᴏᴍᴍᴀɴᴅs</b>
+❍ <code>/guess</code> — Start challenge in group
+❍ <code>/g &lt;num&gt;</code> — Submit your guess
+❍ <code>/guessstatus</code> — Check live game status
+❍ <code>/guessme</code> — View your personal stats & tries
+❍ <code>/guesslb</code> — Group rankings
+❍ <code>/guesslb global</code> — Global world rankings
+❍ <code>/ghelp</code> — Show this guide & help menu
+❍ <code>/guesscancel</code> — Cancel active challenge (Admins)
+❍ <code>/dropevent</code> — Trigger surprise event (Sudo)</blockquote>
+<blockquote>❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » <a href="https://t.me/Notty_Bots">ɴᴏᴛᴛʏ ʙᴏᴛs</a></blockquote>"""
 
+    keyboard = get_guess_help_keyboard(is_private=is_private, chat_id=message.chat.id)
     await message.reply_text(
         text=help_text,
+        reply_markup=keyboard,
         link_preview_options=NO_PREVIEW,
     )
 
@@ -549,6 +646,34 @@ async def guess_callback_handler(client, query: CallbackQuery):
         return await query.answer("\n".join(lines), show_alert=True)
 
     elif action == "help":
+        text = "🎯 Rules Summary:\n\n• Guess the secret number in 5 tries.\n• Bot gives HIGHER / LOWER hints.\n• 1st try = 100 pts, 2nd = 80 pts, etc.\n• Answer is revealed when time ends!"
+        return await query.answer(text, show_alert=True)
+
+
+@app.on_callback_query(filters.regex(r"^guess_help_(global_lb|mystats|rules)$"))
+async def guess_help_button_callback(client, query: CallbackQuery):
+    action = query.matches[0].group(1)
+    if action == "global_lb":
+        top = await get_global_leaderboard(limit=5)
+        if not top:
+            return await query.answer("ℹ️ No scores recorded on the global leaderboard yet!", show_alert=True)
+        lines = ["🌐 Global Top 5 Guesses:"]
+        for idx, p in enumerate(top, 1):
+            lines.append(f"{idx}. {p.get('user_name', 'Player')} — {p.get('total_points', 0)} pts ({p.get('games_won', 0)} wins)")
+        return await query.answer("\n".join(lines), show_alert=True)
+
+    elif action == "mystats":
+        stats = await get_user_stats(query.from_user.id)
+        if not stats:
+            return await query.answer("ℹ️ You haven't played any Number Guessing games yet! Start in a group with /guess.", show_alert=True)
+        points = stats.get("total_points", 0)
+        played = stats.get("games_played", 0)
+        won = stats.get("games_won", 0)
+        win_rate = round((won / played) * 100, 1) if played > 0 else 0.0
+        text = f"👤 Your Stats:\n\n• Points: {points} pts\n• Played: {played}\n• Won: {won}\n• Win Rate: {win_rate}%\n• Best: {stats.get('best_score', 0)} pts"
+        return await query.answer(text, show_alert=True)
+
+    elif action == "rules":
         text = "🎯 Rules Summary:\n\n• Guess the secret number in 5 tries.\n• Bot gives HIGHER / LOWER hints.\n• 1st try = 100 pts, 2nd = 80 pts, etc.\n• Answer is revealed when time ends!"
         return await query.answer(text, show_alert=True)
 
@@ -703,9 +828,11 @@ async def drop_event_cmd_handler(client, message: Message):
         await status_msg.edit_text(f"<blockquote>❌ <b>ғᴀɪʟᴇᴅ ᴛᴏ sᴘᴀᴡɴ ᴇᴠᴇɴᴛ</b></blockquote>\n<blockquote>{res_msg}</blockquote>")
 
 
-# Launch the surprise event cron loop in the background
+# Launch the surprise event cron loop in the background if event loop is running
 try:
-    asyncio.create_task(surprise_event_cron())
+    _loop = asyncio.get_running_loop()
+    if _loop and _loop.is_running():
+        _loop.create_task(surprise_event_cron())
 except RuntimeError:
     pass
 
