@@ -299,14 +299,72 @@ Feedback will tell you:
 
 
 # =========================================================================
+# Group Battle Helper
+# =========================================================================
+
+async def start_battle_challenge(client, message: Message):
+    user = message.from_user
+    if not user:
+        return await message.reply_text(
+            "<blockquote>⚠️ <b>Anonymous Admin detected!</b> Please disable 'Remain Anonymous' or speak as your user profile to participate in CodeMind games.</blockquote>",
+            link_preview_options=NO_PREVIEW,
+        )
+
+    chat_id = message.chat.id
+    safe_name = html.escape(user.first_name or "Player")
+    mention = f"<a href=\"tg://user?id={user.id}\">{safe_name}</a>"
+
+    # Create Group Battle
+    success, game, err_msg = await codemind_manager.create_battle_game(
+        chat_id=chat_id,
+        starter_id=user.id,
+        starter_name=user.first_name or "Player",
+        starter_mention=mention,
+        join_duration=15,
+        game_duration=600,
+        on_join_timeout_cb=send_join_timeout_notification,
+        on_game_timeout_cb=send_game_timeout_notification,
+    )
+
+    if not success:
+        return await message.reply_text(
+            f"<blockquote>⚠️ <b>ʙᴀᴛᴛʟᴇ ᴀʟʀᴇᴀᴅʏ ɪɴ ᴘʀᴏɢʀᴇss</b></blockquote>\n"
+            f"<blockquote>{err_msg}</blockquote>\n"
+            f"<blockquote>👉 Use /cm status to check or /cm cancel to abort.</blockquote>",
+            link_preview_options=NO_PREVIEW,
+        )
+
+    announcement = f"""<blockquote>🔐 <b>ᴄᴏᴅᴇᴍɪɴᴅ — ɢʀᴏᴜᴘ ʙᴀᴛᴛʟᴇ</b> 🔐</blockquote>
+
+<blockquote>A new multiplayer CodeMind challenge has been created!</blockquote>
+
+<blockquote>🔢 <b>sᴇᴄʀᴇᴛ ᴄᴏᴅᴇ</b> » <b>4 ᴜɴɪǫᴜᴇ ᴅɪɢɪᴛs (0–9)</b>
+🎮 <b>ᴀᴛᴛᴇᴍᴘᴛs</b> » <b>8 ᴘᴇʀ ᴘʟᴀʏᴇʀ</b>
+⏱️ <b>ᴊᴏɪɴ ᴡɪɴᴅᴏᴡ</b> » <b>15 sᴇᴄᴏɴᴅs</b>
+👑 <b>ᴄʀᴇᴀᴛᴇᴅ ʙʏ</b> » {mention}</blockquote>
+
+<blockquote>⏳ <i>Tap the button below or type /cm join to participate before the countdown ends!</i></blockquote>
+<blockquote>❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » <a href="https://t.me/Notty_Bots">ɴᴏᴛᴛʏ ʙᴏᴛs</a></blockquote>"""
+
+    return await message.reply_text(
+        text=announcement,
+        reply_markup=get_join_battle_keyboard(chat_id, game.game_id),
+        link_preview_options=NO_PREVIEW,
+    )
+
+
+# =========================================================================
 # Main Command Handler: /codemind and /cm
 # =========================================================================
 
-@app.on_message(filters.command(["codemind", "cm"]))
+@app.on_message(filters.command(["codemind", "cm", "cmstart", "codemindstart"], prefixes=["/", "!", "."]))
 async def codemind_command_handler(client, message: Message):
     user = message.from_user
     if not user:
-        return
+        return await message.reply_text(
+            "<blockquote>⚠️ <b>Anonymous Admin detected!</b> Please disable 'Remain Anonymous' or speak as your user profile to participate in CodeMind games.</blockquote>",
+            link_preview_options=NO_PREVIEW,
+        )
 
     await init_codemind_indexes()
     args = message.command[1:] if len(message.command) > 1 else []
@@ -353,43 +411,7 @@ async def codemind_command_handler(client, message: Message):
                 link_preview_options=NO_PREVIEW,
             )
 
-        # Create Group Battle
-        success, game, err_msg = await codemind_manager.create_battle_game(
-            chat_id=chat_id,
-            starter_id=user.id,
-            starter_name=user.first_name or "Player",
-            starter_mention=mention,
-            join_duration=15,
-            game_duration=600,
-            on_join_timeout_cb=send_join_timeout_notification,
-            on_game_timeout_cb=send_game_timeout_notification,
-        )
-
-        if not success:
-            return await message.reply_text(
-                f"<blockquote>⚠️ <b>ʙᴀᴛᴛʟᴇ ᴀʟʀᴇᴀᴅʏ ɪɴ ᴘʀᴏɢʀᴇss</b></blockquote>\n"
-                f"<blockquote>{err_msg}</blockquote>\n"
-                f"<blockquote>👉 Use /codemind status to check or /codemind cancel to abort.</blockquote>",
-                link_preview_options=NO_PREVIEW,
-            )
-
-        announcement = f"""<blockquote>🔐 <b>ᴄᴏᴅᴇᴍɪɴᴅ — ɢʀᴏᴜᴘ ʙᴀᴛᴛʟᴇ</b> 🔐</blockquote>
-
-<blockquote>A new multiplayer CodeMind challenge has been created!</blockquote>
-
-<blockquote>🔢 <b>sᴇᴄʀᴇᴛ ᴄᴏᴅᴇ</b> » <b>4 ᴜɴɪǫᴜᴇ ᴅɪɢɪᴛs (0–9)</b>
-🎮 <b>ᴀᴛᴛᴇᴍᴘᴛs</b> » <b>8 ᴘᴇʀ ᴘʟᴀʏᴇʀ</b>
-⏱️ <b>ᴊᴏɪɴ ᴡɪɴᴅᴏᴡ</b> » <b>15 sᴇᴄᴏɴᴅs</b>
-👑 <b>ᴄʀᴇᴀᴛᴇᴅ ʙʏ</b> » {mention}</blockquote>
-
-<blockquote>⏳ <i>Tap the button below or type /codemind join to participate before the countdown ends!</i></blockquote>
-<blockquote>❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » <a href="https://t.me/Notty_Bots">ɴᴏᴛᴛʏ ʙᴏᴛs</a></blockquote>"""
-
-        return await message.reply_text(
-            text=announcement,
-            reply_markup=get_join_battle_keyboard(chat_id, game.game_id),
-            link_preview_options=NO_PREVIEW,
-        )
+        return await start_battle_challenge(client, message)
 
     # --- SUBCOMMAND: join ---
     if sub == "join":
@@ -611,8 +633,48 @@ async def codemind_command_handler(client, message: Message):
                 link_preview_options=NO_PREVIEW,
             )
         else:
-            # Trigger group battle creation
-            return await codemind_command_handler(client, message)
+            # Group has no active battle -> Start a new battle directly!
+            return await start_battle_challenge(client, message)
+
+
+# =========================================================================
+# Standalone Command Aliases (/cmjoin, /cmstatus, /cmme, /cmlb, /cmcancel, /cmhelp)
+# =========================================================================
+
+@app.on_message(filters.command(["cmjoin", "codemindjoin"], prefixes=["/", "!", "."]))
+async def cmjoin_alias_handler(client, message: Message):
+    message.command = ["cm", "join"]
+    await codemind_command_handler(client, message)
+
+
+@app.on_message(filters.command(["cmstatus", "codemindstatus"], prefixes=["/", "!", "."]))
+async def cmstatus_alias_handler(client, message: Message):
+    message.command = ["cm", "status"]
+    await codemind_command_handler(client, message)
+
+
+@app.on_message(filters.command(["cmme", "codemindme"], prefixes=["/", "!", "."]))
+async def cmme_alias_handler(client, message: Message):
+    message.command = ["cm", "me"]
+    await codemind_command_handler(client, message)
+
+
+@app.on_message(filters.command(["cmlb", "codemindlb"], prefixes=["/", "!", "."]))
+async def cmlb_alias_handler(client, message: Message):
+    message.command = ["cm", "lb"]
+    await codemind_command_handler(client, message)
+
+
+@app.on_message(filters.command(["cmcancel", "codemindcancel"], prefixes=["/", "!", "."]))
+async def cmcancel_alias_handler(client, message: Message):
+    message.command = ["cm", "cancel"]
+    await codemind_command_handler(client, message)
+
+
+@app.on_message(filters.command(["cmhelp", "codemindhelp"], prefixes=["/", "!", "."]))
+async def cmhelp_alias_handler(client, message: Message):
+    message.command = ["cm", "help"]
+    await codemind_command_handler(client, message)
 
 
 async def send_codemind_help(message: Message, is_private: bool):
@@ -796,7 +858,7 @@ async def handle_codemind_guess(message: Message, guess_str: str):
 # Guess Listeners: /c <digits> and plain 4-digit regex
 # =========================================================================
 
-@app.on_message(filters.command(["c", "code"]) & ~filters.bot)
+@app.on_message(filters.command(["c", "code"], prefixes=["/", "!", "."]) & ~filters.bot)
 async def explicit_codemind_guess_handler(client, message: Message):
     if len(message.command) < 2:
         return await message.reply_text(
