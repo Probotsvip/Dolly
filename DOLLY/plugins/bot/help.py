@@ -100,6 +100,17 @@ async def helper_mbot(client, CallbackQuery):
     )
 
 
+@app.on_callback_query(filters.regex("help_page_3") & ~BANNED_USERS)
+async def helper_page_3(client, CallbackQuery):
+    try:
+        await CallbackQuery.answer()
+    except:
+        pass
+    await CallbackQuery.edit_message_text(
+        Helper.HELP_PAGE_3, reply_markup=InlineKeyboardMarkup(BUTTONS.P3BUTTON)
+    )
+
+
 @app.on_callback_query(filters.regex('managebot123'))
 async def on_back_button(client, CallbackQuery):
     try:
@@ -126,8 +137,9 @@ async def mb_plugin_button(client, CallbackQuery):
         pass
     callback_data = CallbackQuery.data.strip()
     cb = callback_data.split(None, 1)[1]
+    back_target = "help_page_3" if cb == "HELP_GuessGame" else "mbot_cb"
     keyboard = InlineKeyboardMarkup(
-        [[InlineKeyboardButton("ʙᴀᴄᴋ", callback_data="mbot_cb", style=ButtonStyle.PRIMARY)]]
+        [[InlineKeyboardButton("ʙᴀᴄᴋ", callback_data=back_target, style=ButtonStyle.PRIMARY)]]
     )
     if cb == "Okieeeeee":
         await CallbackQuery.edit_message_text("`something errors`", reply_markup=keyboard)

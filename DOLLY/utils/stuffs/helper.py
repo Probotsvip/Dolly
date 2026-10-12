@@ -90,3 +90,34 @@ class Helper(object):
 <blockquote>❍ /love [ɴᴀᴍᴇ1] + [ɴᴀᴍᴇ2] : <b>ᴄᴀʟᴄᴜʟᴀᴛᴇ ʟᴏᴠᴇ ᴘᴇʀᴄᴇɴᴛᴀɢᴇ.</b></blockquote>
 <blockquote>❍ /wish [ʏᴏᴜʀ ᴡɪsʜ] : <b>ᴄʜᴇᴄᴋ ʏᴏᴜʀ ᴡɪsʜ ᴘᴏssɪʙɪʟɪᴛʏ.</b></blockquote>
 <blockquote>❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » <a href="https://t.me/Notty_Bots">ɴᴏᴛᴛʏ ʙᴏᴛs</a></blockquote>"""
+
+    HELP_Song = """<blockquote><b>❖ sᴏɴɢ & ᴠɪᴅᴇᴏ ᴅᴏᴡɴʟᴏᴀᴅᴇʀ</b></blockquote>
+<blockquote>❍ /song [ɴᴀᴍᴇ/ʟɪɴᴋ] : <b>ᴅᴏᴡɴʟᴏᴀᴅ ᴀᴜᴅɪᴏ ᴛʀᴀᴄᴋ ғʀᴏᴍ ʏᴏᴜᴛᴜʙᴇ.</b></blockquote>
+<blockquote>❍ /video [ɴᴀᴍᴇ/ʟɪɴᴋ] : <b>ᴅᴏᴡɴʟᴏᴀᴅ ᴠɪᴅᴇᴏ ᴛʀᴀᴄᴋ ғʀᴏᴍ ʏᴏᴜᴛᴜʙᴇ.</b></blockquote>
+<blockquote>❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » <a href="https://t.me/Notty_Bots">ɴᴏᴛᴛʏ ʙᴏᴛs</a></blockquote>"""
+
+    HELP_Speed = """<blockquote><b>❖ sᴘᴇᴇᴅᴛᴇsᴛ</b></blockquote>
+<blockquote>❍ /speedtest : <b>ᴄʜᴇᴄᴋ ʙᴏᴛ sᴇʀᴠᴇʀ ʟᴀᴛᴇɴᴄʏ & sᴘᴇᴇᴅ.</b></blockquote>
+<blockquote>❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » <a href="https://t.me/Notty_Bots">ɴᴏᴛᴛʏ ʙᴏᴛs</a></blockquote>"""
+
+    HELP_Afk = """<blockquote><b>❖ ᴀғᴋ (ᴀᴡᴀʏ ғʀᴏᴍ ᴋᴇʏʙᴏᴀʀᴅ)</b></blockquote>
+<blockquote>❍ /afk [ʀᴇᴀsᴏɴ] : <b>sᴇᴛ ʏᴏᴜʀsᴇʟғ ᴀs ᴀғᴋ ɪɴ ɢʀᴏᴜᴘs.</b></blockquote>
+<blockquote>❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » <a href="https://t.me/Notty_Bots">ɴᴏᴛᴛʏ ʙᴏᴛs</a></blockquote>"""
+
+    HELP_PAGE_3 = """<blockquote><b>❖ ɴᴇᴡ ғᴇᴀᴛᴜʀᴇs, ɢᴀᴍᴇs & ᴜᴘᴅᴀᴛᴇs (ᴘᴀɢᴇ 3)</b></blockquote>
+<blockquote>ᴇxᴘʟᴏʀᴇ ɴᴇᴡʟʏ ᴀᴅᴅᴇᴅ ɪɴᴛᴇʀᴀᴄᴛɪᴠᴇ ɢᴀᴍᴇs ᴀɴᴅ ᴜᴘᴅᴀᴛᴇs ʙᴇʟᴏᴡ.</blockquote>
+<blockquote>ᴄʟɪᴄᴋ ᴏɴ ᴀɴʏ ʙᴜᴛᴛᴏɴ ᴛᴏ ᴠɪᴇᴡ ɪᴛs ᴄᴏᴍᴍᴀɴᴅs & ɢᴜɪᴅᴇ.</blockquote>
+<blockquote>❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » <a href="https://t.me/Notty_Bots">ɴᴏᴛᴛʏ ʙᴏᴛs</a></blockquote>"""
+
+    HELP_GuessGame = """<blockquote>🎯 <b>ɴᴜᴍʙᴇʀ ɢᴜᴇssɪɴɢ ᴄʜᴀʟʟᴇɴɢᴇ</b></blockquote>
+<blockquote>❍ /guess : <b>sᴛᴀʀᴛ ᴀ ɴᴇᴡ ɢᴜᴇssɪɴɢ ɢᴀᴍᴇ ɪɴ ʏᴏᴜʀ ɢʀᴏᴜᴘ (1–50).</b></blockquote>
+<blockquote>❍ /guess [ᴍᴀx] : <b>sᴛᴀʀᴛ ᴡɪᴛʜ ᴄᴜsᴛᴏᴍ ʀᴀɴɢᴇ (ᴇ.ɢ. /guess 100).</b></blockquote>
+<blockquote>❍ /g [ɴᴜᴍʙᴇʀ] : <b>sᴜʙᴍɪᴛ ʏᴏᴜʀ ɢᴜᴇss (ᴏʀ sᴇɴᴅ ɴᴜᴍʙᴇʀ ᴅɪʀᴇᴄᴛʟʏ).</b></blockquote>
+<blockquote>❍ /guessstatus : <b>ᴠɪᴇᴡ ᴀᴄᴛɪᴠᴇ ᴄʜᴀʟʟᴇɴɢᴇ sᴛᴀᴛᴜs & ᴡɪɴɴᴇʀs.</b></blockquote>
+<blockquote>❍ /guessme : <b>ᴄʜᴇᴄᴋ ʏᴏᴜʀ ʀᴇᴍᴀɪɴɪɴɢ ᴛʀɪᴇs & ᴘᴇʀsᴏɴᴀʟ sᴄᴏʀᴇ.</b></blockquote>
+<blockquote>❍ /guesslb : <b>ᴠɪᴇᴡ ɢʀᴏᴜᴘ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ (/guesslb global ғᴏʀ ᴡᴏʀʟᴅ).</b></blockquote>
+<blockquote>❍ /guesscancel : <b>ᴄᴀɴᴄᴇʟ ᴛʜᴇ ᴀᴄᴛɪᴠᴇ ᴄʜᴀʟʟᴇɴɢᴇ (ᴀᴅᴍɪɴs ᴏɴʟʏ).</b></blockquote>
+<blockquote>❍ /dropevent : <b>ᴍᴀɴᴜᴀʟʟʏ ᴛʀɪɢɢᴇʀ ᴀ sᴜʀᴘʀɪsᴇ ᴇᴠᴇɴᴛ (sᴜᴅᴏ).</b></blockquote>
+<blockquote>✨ <b>sᴜʀᴘʀɪsᴇ ᴇᴠᴇɴᴛs:</b> ʙᴏᴛ ʀᴀɴᴅᴏᴍʟʏ ᴅʀᴏᴘs 2x ʙᴏᴏsᴛᴇᴅ ᴊᴀᴄᴋᴘᴏᴛ ᴇᴠᴇɴᴛs!</blockquote>
+<blockquote>🏆 <b>sᴄᴏʀɪɴɢ:</b> 1st: 100 pts • 2nd: 80 • 3rd: 60 • 4th: 40 • 5th: 20</blockquote>
+<blockquote>❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » <a href="https://t.me/Notty_Bots">ɴᴏᴛᴛʏ ʙᴏᴛs</a></blockquote>"""

@@ -4,7 +4,9 @@
 # All rights reserved.
 #
 
+import asyncio
 import html
+import random
 import re
 from pyrogram import filters
 from pyrogram.enums import ChatType
@@ -12,12 +14,15 @@ from pyrogram.types import (
     CallbackQuery,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
+    LinkPreviewOptions,
     Message,
 )
 
 import config
-from DOLLY import app
+from DOLLY import LOGGER, app
 from DOLLY.misc import SUDOERS
+
+NO_PREVIEW = LinkPreviewOptions(is_disabled=True)
 from DOLLY.mongo.guess_db import (
     get_chat_leaderboard,
     get_global_leaderboard,
@@ -71,10 +76,17 @@ async def send_game_timeout_announcement(game: GuessGame):
     else:
         winners_text = "<blockquote><i>No player was able to guess the secret number in this round!</i></blockquote>\n"
 
-    announcement = f"""<blockquote>🏁 <b>ɴᴜᴍʙᴇʀ ɢᴜᴇssɪɴɢ ᴄʜᴀʟʟᴇɴɢᴇ ᴇɴᴅᴇᴅ</b> 🏁</blockquote>
+    if game.is_event:
+        header = "<blockquote>🏁 ✨ <b>sᴜʀᴘʀɪsᴇ ᴇᴠᴇɴᴛ ᴄʜᴀʟʟᴇɴɢᴇ ᴇɴᴅᴇᴅ</b> ✨ 🏁</blockquote>"
+        event_tag = f"<blockquote>🎁 <b>ᴇᴠᴇɴᴛ</b> » <b>{game.event_name or 'Surprise Jackpot'} ({game.reward_multiplier}x Boost)</b></blockquote>\n"
+    else:
+        header = "<blockquote>🏁 <b>ɴᴜᴍʙᴇʀ ɢᴜᴇssɪɴɢ ᴄʜᴀʟʟᴇɴɢᴇ ᴇɴᴅᴇᴅ</b> 🏁</blockquote>"
+        event_tag = ""
+
+    announcement = f"""{header}
 
 <blockquote>🎯 <b>ᴛʜᴇ sᴇᴄʀᴇᴛ ɴᴜᴍʙᴇʀ ᴡᴀs</b> » <code>{game.secret_number}</code></blockquote>
-<blockquote>🔢 <b>ʀᴀɴɢᴇ</b> » <b>{game.min_range} – {game.max_range}</b>
+{event_tag}<blockquote>🔢 <b>ʀᴀɴɢᴇ</b> » <b>{game.min_range} – {game.max_range}</b>
 ⏱️ <b>ᴅᴜʀᴀᴛɪᴏɴ</b> » <b>{mins} ᴍɪɴᴜᴛᴇs</b>
 👥 <b>ᴛᴏᴛᴀʟ ᴘʟᴀʏᴇʀs</b> » <b>{len(game.players)}</b></blockquote>
 
@@ -86,7 +98,7 @@ async def send_game_timeout_announcement(game: GuessGame):
         await app.send_message(
             chat_id=game.chat_id,
             text=announcement,
-            disable_web_page_preview=True,
+            link_preview_options=NO_PREVIEW,
             reply_markup=InlineKeyboardMarkup(
                 [
                     [
@@ -177,7 +189,7 @@ Higher / Lower hints will guide you!</blockquote>
     await message.reply_text(
         text=announcement,
         reply_markup=get_game_keyboard(chat_id),
-        disable_web_page_preview=True,
+        link_preview_options=NO_PREVIEW,
     )
 
 
@@ -267,6 +279,15 @@ async def handle_guess_input(message: Message, guess_val: int):
 
     if result == "CORRECT":
         # CRITICAL: Acknowledge win WITHOUT revealing the secret number!
+        if details.get("is_event"):
+            return await message.reply_text(
+                f"<blockquote>🎉 ✨ <b>ʙɪɴɢᴏ! ᴇᴠᴇɴᴛ ᴊᴀᴄᴋᴘᴏᴛ ᴡɪɴɴᴇʀ!</b> ✨ 🎯</blockquote>\n"
+                f"<blockquote>👤 <b>ᴘʟᴀʏᴇʀ</b> » {mention}\n"
+                f"🎁 <b>ᴇᴠᴇɴᴛ ʙᴏᴏsᴛ</b> » <b>{details.get('multiplier', 2)}x Double Points!</b>\n"
+                f"🏆 <b>ᴘᴏɪɴᴛs ᴇᴀʀɴᴇᴅ</b> » <b>+{details['points']} ᴘᴛs</b>\n"
+                f"🎯 <b>ᴀᴛᴛᴇᴍᴘᴛ</b> » <b>{details['attempts_used']}/{details['max_attempts']}</b></blockquote>\n"
+                f"<blockquote>⚡ <i>The event continues for other players until the timer expires!</i></blockquote>"
+            )
         return await message.reply_text(
             f"<blockquote>🎉 <b>ʙɪɴɢᴏ! ᴄᴏʀʀᴇᴄᴛ ɢᴜᴇss!</b> 🎯</blockquote>\n"
             f"<blockquote>👤 <b>ᴘʟᴀʏᴇʀ</b> » {mention}\n"
@@ -319,9 +340,10 @@ async def guess_status_handler(client, message: Message):
     else:
         winners_list = "<blockquote>• <i>No winners yet!</i></blockquote>\n"
 
+    event_line = f"<blockquote>🎁 <b>ᴇᴠᴇɴᴛ</b> » <b>{game.event_name or 'Surprise Jackpot'} ({game.reward_multiplier}x Boost)</b></blockquote>\n" if game.is_event else ""
     status_msg = f"""<blockquote>📊 <b>ᴀᴄᴛɪᴠᴇ ɢᴜᴇssɪɴɢ sᴛᴀᴛᴜs</b></blockquote>
 
-<blockquote>🔢 <b>ʀᴀɴɢᴇ</b> » <b>{game.min_range} – {game.max_range}</b>
+{event_line}<blockquote>🔢 <b>ʀᴀɴɢᴇ</b> » <b>{game.min_range} – {game.max_range}</b>
 ⏳ <b>ᴛɪᴍᴇ ʟᴇғᴛ</b> » <b>{mins}m {secs}s</b>
 👥 <b>ᴀᴄᴛɪᴠᴇ ᴘʟᴀʏᴇʀs</b> » <b>{summary['total_players']}</b>
 🎯 <b>ᴀᴛᴛᴇᴍᴘᴛs ʟɪᴍɪᴛ</b> » <b>{game.max_attempts}</b></blockquote>
@@ -333,7 +355,7 @@ async def guess_status_handler(client, message: Message):
     await message.reply_text(
         text=status_msg,
         reply_markup=get_game_keyboard(chat_id),
-        disable_web_page_preview=True,
+        link_preview_options=NO_PREVIEW,
     )
 
 
@@ -417,7 +439,7 @@ async def guess_leaderboard_handler(client, message: Message):
 
     await message.reply_text(
         text=lb_text,
-        disable_web_page_preview=True,
+        link_preview_options=NO_PREVIEW,
     )
 
 
@@ -492,7 +514,7 @@ async def guess_help_handler(client, message: Message):
 
     await message.reply_text(
         text=help_text,
-        disable_web_page_preview=True,
+        link_preview_options=NO_PREVIEW,
     )
 
 
@@ -529,3 +551,161 @@ async def guess_callback_handler(client, query: CallbackQuery):
     elif action == "help":
         text = "🎯 Rules Summary:\n\n• Guess the secret number in 5 tries.\n• Bot gives HIGHER / LOWER hints.\n• 1st try = 100 pts, 2nd = 80 pts, etc.\n• Answer is revealed when time ends!"
         return await query.answer(text, show_alert=True)
+
+
+# ==========================================
+# Surprise Event System & Auto-Spawner
+# ==========================================
+
+async def drop_surprise_event(chat_id: int = None) -> tuple:
+    """
+    Spawns a surprise boosted Number Guessing challenge in a group.
+    If chat_id is None, picks a random active group from served chats.
+    """
+    from DOLLY.utils.database import get_served_chats
+
+    target_chat_id = chat_id
+    if not target_chat_id:
+        served_chats = await get_served_chats()
+        if not served_chats:
+            return False, "No served chats found in database."
+
+        candidate_ids = [
+            c["chat_id"]
+            for c in served_chats
+            if isinstance(c, dict)
+            and "chat_id" in c
+            and c["chat_id"] not in guess_manager.active_games
+        ]
+        if not candidate_ids:
+            return False, "All served chats already have an active game."
+
+        random.shuffle(candidate_ids)
+        for cid in candidate_ids:
+            try:
+                c_obj = await app.get_chat(cid)
+                if c_obj and c_obj.type in [ChatType.SUPERGROUP, ChatType.GROUP]:
+                    target_chat_id = cid
+                    break
+            except Exception:
+                continue
+
+    if not target_chat_id:
+        return False, "Could not find an accessible group chat to drop the event."
+
+    # Surprise event params: 30 minutes, 1-50 (5 tries) or 1-100 (6 tries)
+    is_large = random.choice([False, True])
+    min_range = 1
+    max_range = 100 if is_large else 50
+    max_attempts = 6 if is_large else 5
+    duration = 1800  # 30 minutes
+    reward_multiplier = 2
+    event_name = "✨ ɢᴏʟᴅᴇɴ ᴊᴀᴄᴋᴘᴏᴛ ᴇᴠᴇɴᴛ ✨"
+
+    success, game, err_msg = await guess_manager.create_game(
+        chat_id=target_chat_id,
+        starter_id=0,
+        starter_name="Dolly Music Event",
+        min_range=min_range,
+        max_range=max_range,
+        max_attempts=max_attempts,
+        duration=duration,
+        on_timeout_cb=send_game_timeout_announcement,
+        is_event=True,
+        reward_multiplier=reward_multiplier,
+        event_name=event_name,
+    )
+
+    if not success:
+        return False, err_msg
+
+    announcement = f"""<blockquote>✨ 🔥 <b>sᴜʀᴘʀɪsᴇ ᴇᴠᴇɴᴛ ᴅʀᴏᴘᴘᴇᴅ!</b> 🔥 ✨</blockquote>
+
+<blockquote>🎉 <i>A surprise Number Guessing Event has started in this group!</i></blockquote>
+
+<blockquote>🎁 <b>ᴇᴠᴇɴᴛ</b> » <b>{event_name}</b>
+💰 <b>ʀᴇᴡᴀʀᴅ ʙᴏᴏsᴛ</b> » <b>2x Double Points (Up to 200 ᴘᴛs)</b>
+🔢 <b>ʀᴀɴɢᴇ</b> » <b>{min_range} – {max_range}</b>
+🎮 <b>ᴀᴛᴛᴇᴍᴘᴛs</b> » <b>{max_attempts} tries per player</b>
+⏱️ <b>ᴇᴠᴇɴᴛ ᴠᴀʟɪᴅɪᴛʏ</b> » <b>30 ᴍɪɴᴜᴛᴇs</b></blockquote>
+
+<blockquote>💡 <b>ʜᴏᴡ ᴛᴏ ᴘʟᴀʏ & ᴡɪɴ</b>
+Send any number directly in this group (e.g. <code>27</code>) or <code>/g &lt;number&gt;</code>.
+Higher ⬆️ and Lower ⬇️ hints will guide you.
+First players to guess correctly win double points!</blockquote>
+
+<blockquote>🏆 <b>ʙᴏᴏsᴛᴇᴅ sᴄᴏʀɪɴɢ</b>
+• 1st Try: <b>200 pts</b> • 2nd: <b>160 pts</b> • 3rd: <b>120 pts</b> • 4th: <b>80 pts</b> • 5th: <b>40 pts</b></blockquote>
+<blockquote>❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » <a href="https://t.me/Notty_Bots">ɴᴏᴛᴛʏ ʙᴏᴛs</a></blockquote>"""
+
+    try:
+        await app.send_message(
+            chat_id=target_chat_id,
+            text=announcement,
+            reply_markup=get_game_keyboard(target_chat_id),
+            link_preview_options=NO_PREVIEW,
+        )
+        return True, f"Surprise event dropped successfully in chat <code>{target_chat_id}</code>!"
+    except Exception as e:
+        await guess_manager.cancel_game(target_chat_id, 0, "Bot Error")
+        return False, f"Failed to send event message: {e}"
+
+
+async def surprise_event_cron():
+    """
+    Background loop that drops a surprise guessing event into a random group periodically.
+    """
+    await asyncio.sleep(180)  # Wait 3 minutes after startup
+    while True:
+        try:
+            success, msg = await drop_surprise_event()
+            if success:
+                LOGGER("SurpriseEvent").info(f"Surprise Event auto-dropped: {msg}")
+            else:
+                LOGGER("SurpriseEvent").warning(f"Surprise Event auto-drop skipped: {msg}")
+        except Exception as e:
+            LOGGER("SurpriseEvent").error(f"Error in surprise event cron: {e}")
+
+        # Sleep between 2 to 4 hours (7200 to 14400 seconds)
+        sleep_secs = random.randint(7200, 14400)
+        await asyncio.sleep(sleep_secs)
+
+
+@app.on_message(filters.command(["dropevent", "spawnevent"]))
+async def drop_event_cmd_handler(client, message: Message):
+    user = message.from_user
+    if not user or user.id not in SUDOERS:
+        return await message.reply_text("<blockquote>❌ Only Bot Sudoers can manually drop surprise events!</blockquote>")
+
+    args = message.command[1:] if len(message.command) > 1 else []
+    target_chat_id = None
+
+    if args:
+        arg_val = args[0].strip()
+        if arg_val.lower() == "random":
+            target_chat_id = None
+        else:
+            try:
+                target_chat_id = int(arg_val)
+            except ValueError:
+                return await message.reply_text("<blockquote>⚠️ Usage: <code>/dropevent</code> (in group) or <code>/dropevent &lt;chat_id&gt;</code> or <code>/dropevent random</code></blockquote>")
+    else:
+        if message.chat.type in [ChatType.SUPERGROUP, ChatType.GROUP]:
+            target_chat_id = message.chat.id
+        else:
+            return await message.reply_text("<blockquote>⚠️ Please specify a chat ID or run <code>/dropevent random</code> in private!</blockquote>")
+
+    status_msg = await message.reply_text("<blockquote>⏳ Spawning surprise event...</blockquote>")
+    success, res_msg = await drop_surprise_event(chat_id=target_chat_id)
+    if success:
+        await status_msg.edit_text(f"<blockquote>✨ <b>sᴜʀᴘʀɪsᴇ ᴇᴠᴇɴᴛ sᴘᴀᴡɴᴇᴅ</b></blockquote>\n<blockquote>{res_msg}</blockquote>")
+    else:
+        await status_msg.edit_text(f"<blockquote>❌ <b>ғᴀɪʟᴇᴅ ᴛᴏ sᴘᴀᴡɴ ᴇᴠᴇɴᴛ</b></blockquote>\n<blockquote>{res_msg}</blockquote>")
+
+
+# Launch the surprise event cron loop in the background
+try:
+    asyncio.create_task(surprise_event_cron())
+except RuntimeError:
+    pass
+

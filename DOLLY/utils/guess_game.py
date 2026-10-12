@@ -78,6 +78,9 @@ class GuessGame:
         max_attempts: int = 5,
         duration: int = 300,
         on_timeout_cb: Optional[Callable] = None,
+        is_event: bool = False,
+        reward_multiplier: int = 1,
+        event_name: str = "",
     ):
         self.game_id: str = uuid.uuid4().hex[:10]
         self.chat_id: int = chat_id
@@ -88,6 +91,9 @@ class GuessGame:
         self.max_attempts: int = max_attempts
         self.duration: int = duration
         self.on_timeout_cb = on_timeout_cb
+        self.is_event: bool = is_event
+        self.reward_multiplier: int = reward_multiplier
+        self.event_name: str = event_name
 
         # Cryptographically secure and uniform secret number generation
         range_span = (max_range - min_range) + 1
@@ -129,6 +135,9 @@ class GuessGame:
             "status": self.status,
             "starter_id": self.starter_id,
             "starter_name": self.starter_name,
+            "is_event": self.is_event,
+            "reward_multiplier": self.reward_multiplier,
+            "event_name": self.event_name,
             "total_players": len(self.players),
             "total_winners": len(self.winners),
             "created_at": self.created_at,
@@ -177,6 +186,9 @@ class GuessGameManager:
         max_attempts: int = 5,
         duration: int = 300,
         on_timeout_cb: Optional[Callable] = None,
+        is_event: bool = False,
+        reward_multiplier: int = 1,
+        event_name: str = "",
     ) -> Tuple[bool, Optional[GuessGame], str]:
         """
         Creates and registers an active game for the chat.
@@ -186,10 +198,11 @@ class GuessGameManager:
             existing = self.active_games.get(chat_id)
             if existing and existing.is_active():
                 mins, secs = divmod(existing.remaining_seconds, 60)
+                event_tag = " (Surprise Event)" if existing.is_event else ""
                 return (
                     False,
                     existing,
-                    f"A game is already active in this group! Remaining: {mins}m {secs}s.",
+                    f"A game{event_tag} is already active in this group! Remaining: {mins}m {secs}s.",
                 )
 
             # Clean up previous finished game if any
@@ -205,6 +218,9 @@ class GuessGameManager:
                 max_attempts=max_attempts,
                 duration=duration,
                 on_timeout_cb=on_timeout_cb,
+                is_event=is_event,
+                reward_multiplier=reward_multiplier,
+                event_name=event_name,
             )
 
             # Schedule asynchronous deadline timer
@@ -226,6 +242,9 @@ class GuessGameManager:
                     "max_attempts": max_attempts,
                     "duration": duration,
                     "status": "ACTIVE",
+                    "is_event": is_event,
+                    "reward_multiplier": reward_multiplier,
+                    "event_name": event_name,
                     "created_at": datetime.utcnow(),
                     "secret_number": game.secret_number,
                 }
@@ -339,7 +358,8 @@ class GuessGameManager:
                 # Correct guess!
                 player.has_won = True
                 player.first_correct_attempt = player.attempts_used
-                points = calculate_points(player.attempts_used, game.max_attempts)
+                base_points = calculate_points(player.attempts_used, game.max_attempts)
+                points = base_points * game.reward_multiplier
                 player.points_awarded = points
                 game.winners.append(player)
 
@@ -354,6 +374,10 @@ class GuessGameManager:
 
                 return "CORRECT", {
                     "points": points,
+                    "base_points": base_points,
+                    "multiplier": game.reward_multiplier,
+                    "is_event": game.is_event,
+                    "event_name": game.event_name,
                     "attempts_used": player.attempts_used,
                     "max_attempts": game.max_attempts,
                     "user_mention": user_mention,
@@ -458,6 +482,9 @@ class GuessGameManager:
                 "max_attempts": game.max_attempts,
                 "duration": game.duration,
                 "status": "FINISHED",
+                "is_event": game.is_event,
+                "reward_multiplier": game.reward_multiplier,
+                "event_name": game.event_name,
                 "secret_number": game.secret_number,
                 "finished_at": datetime.utcnow(),
                 "total_players": len(game.players),

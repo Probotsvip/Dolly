@@ -19,7 +19,7 @@ def help_pannel(_, START: Union[bool, int] = None):
     second = [
         InlineKeyboardButton(
             text=_["BACK_PAGE"],
-            callback_data="mbot_cb",
+            callback_data="help_page_3",
             style=ButtonStyle.PRIMARY,
         ),
         InlineKeyboardButton(
