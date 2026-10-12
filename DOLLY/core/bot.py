@@ -4,6 +4,7 @@
 # All rights reserved.
 #
 
+import asyncio
 import sys
 if sys.platform != "win32":
     import uvloop
@@ -26,12 +27,21 @@ class NOTTY(Client):
             api_id=config.API_ID,
             api_hash=config.API_HASH,
             bot_token=config.BOT_TOKEN,
+            workdir="DOLLY",
             in_memory=False,
             max_concurrent_transmissions=7,
         )
 
     async def start(self):
-        await super().start()
+        while True:
+            try:
+                await super().start()
+                break
+            except errors.FloodWait as e:
+                LOGGER(__name__).warning(
+                    f"Telegram FloodWait encountered: waiting {e.value + 2} seconds before connecting..."
+                )
+                await asyncio.sleep(e.value + 2)
         self.id = self.me.id
         self.name = self.me.first_name + " " + (self.me.last_name or "")
         self.username = self.me.username

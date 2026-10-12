@@ -202,6 +202,15 @@ docker update --restart=always dolly-music
 * `/gban <user>` — Globally bans malicious users across all bot groups.
 * `/broadcast <message>` — Broadcasts announcement to all connected chats.
 
+### 🎯 Multiplayer Number Guessing Game
+* `/guess` (or `/guess [max]`) — Starts a multiplayer challenge in the group (default range 1–50, 5 attempts per player).
+* `/g <number>` (or send raw number) — Submits your guess when a challenge is active.
+* `/guessstatus` — Displays active challenge status, time left, and winners (never leaks answer).
+* `/guessme` — Displays your personal remaining attempts, guesses, and points.
+* `/guesslb` — Displays group leaderboard (`/guesslb global` for global top players).
+* `/guesscancel` — Cancels active challenge (restricted to creator, group admins, sudoers).
+* `/guesshelp` — Explains rules, higher/lower hints, and the 100–20 pts scoring schedule.
+
 ---
 
 ## 👑 Credits & Author
