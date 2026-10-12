@@ -54,6 +54,7 @@ class BUTTONS(object):
         # Row 1: Green (SUCCESS)
         [
             InlineKeyboardButton("🎯 ɴᴜᴍʙᴇʀ ɢᴜᴇss", callback_data="mplus HELP_GuessGame", style=ButtonStyle.SUCCESS),
+            InlineKeyboardButton("🔐 ᴄᴏᴅᴇᴍɪɴᴅ", callback_data="mplus HELP_CodeMind", style=ButtonStyle.SUCCESS),
         ],
         # Row 2: Navigation (PRIMARY)
         [

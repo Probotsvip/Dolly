@@ -58,6 +58,9 @@ async def start_pm(client, message: Message, _):
                     caption=_["help_1"].format(config.SUPPORT_CHAT),
                     reply_markup=keyboard,
                 )
+        if name.startswith("codemind") or name.startswith("cm"):
+            from DOLLY.plugins.tools.codemind import start_solo_challenge
+            return await start_solo_challenge(client, message)
         if name[0:3] == "sud":
             await sudoers_list(client=client, message=message, _=_)
             if await is_on_off(2):

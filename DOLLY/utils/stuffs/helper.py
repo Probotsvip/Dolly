@@ -121,3 +121,16 @@ class Helper(object):
 <blockquote>✨ <b>sᴜʀᴘʀɪsᴇ ᴇᴠᴇɴᴛs:</b> ʙᴏᴛ ʀᴀɴᴅᴏᴍʟʏ ᴅʀᴏᴘs 2x ʙᴏᴏsᴛᴇᴅ ᴊᴀᴄᴋᴘᴏᴛ ᴇᴠᴇɴᴛs!</blockquote>
 <blockquote>🏆 <b>sᴄᴏʀɪɴɢ:</b> 1st: 100 pts • 2nd: 80 • 3rd: 60 • 4th: 40 • 5th: 20</blockquote>
 <blockquote>❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » <a href="https://t.me/Notty_Bots">ɴᴏᴛᴛʏ ʙᴏᴛs</a></blockquote>"""
+
+    HELP_CodeMind = """<blockquote>🔐 <b>ᴄᴏᴅᴇᴍɪɴᴅ — ɴᴜᴍʙᴇʀ ᴄᴏᴅᴇ ᴅᴇᴅᴜᴄᴛɪᴏɴ</b></blockquote>
+<blockquote>❍ /cm : <b>ᴏᴘᴇɴ ᴄᴏᴅᴇᴍɪɴᴅ ᴍᴇɴᴜ / ʟᴀᴜɴᴄʜᴇʀ.</b></blockquote>
+<blockquote>❍ /cm solo : <b>sᴛᴀʀᴛ ᴀ ᴘʀɪᴠᴀᴛᴇ sᴏʟᴏ ᴄʜᴀʟʟᴇɴɢᴇ.</b></blockquote>
+<blockquote>❍ /cm battle : <b>sᴛᴀʀᴛ ᴀ ᴍᴜʟᴛɪᴘʟᴀʏᴇʀ ɢʀᴏᴜᴘ ʙᴀᴛᴛʟᴇ.</b></blockquote>
+<blockquote>❍ /cm join : <b>ᴊᴏɪɴ ᴛʜᴇ 15-sᴇᴄᴏɴᴅ ʙᴀᴛᴛʟᴇ ʟᴏʙʙʏ.</b></blockquote>
+<blockquote>❍ /c [4-ᴅɪɢɪᴛs] : <b>sᴜʙᴍɪᴛ ʏᴏᴜʀ 4-ᴅɪɢɪᴛ ɢᴜᴇss.</b></blockquote>
+<blockquote>❍ /cm status : <b>ᴄʜᴇᴄᴋ ᴀᴄᴛɪᴠᴇ ɢᴀᴍᴇ sᴛᴀᴛᴜs.</b></blockquote>
+<blockquote>❍ /cm me : <b>ᴄʜᴇᴄᴋ ʏᴏᴜʀ ɢᴜᴇssᴇs & sᴛᴀᴛs.</b></blockquote>
+<blockquote>❍ /cm lb : <b>ɢʀᴏᴜᴘ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ (/cm lb global).</b></blockquote>
+<blockquote>❍ /cm cancel : <b>ᴄᴀɴᴄᴇʟ ᴛʜᴇ ᴀᴄᴛɪᴠᴇ ᴄʜᴀʟʟᴇɴɢᴇ.</b></blockquote>
+<blockquote>🏆 <b>sᴄᴏʀɪɴɢ (ᴍᴀx 8 ᴛʀɪᴇs):</b> 1st: 100 • 2nd: 90 • 3rd: 80 • 4th: 70 • 5th: 60 • 6th: 50 • 7th: 40 • 8th: 30</blockquote>
+<blockquote>❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » <a href="https://t.me/Notty_Bots">ɴᴏᴛᴛʏ ʙᴏᴛs</a></blockquote>"""

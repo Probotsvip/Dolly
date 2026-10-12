@@ -137,7 +137,7 @@ async def mb_plugin_button(client, CallbackQuery):
         pass
     callback_data = CallbackQuery.data.strip()
     cb = callback_data.split(None, 1)[1]
-    back_target = "help_page_3" if cb == "HELP_GuessGame" else "mbot_cb"
+    back_target = "help_page_3" if cb in ["HELP_GuessGame", "HELP_CodeMind"] else "mbot_cb"
     keyboard = InlineKeyboardMarkup(
         [[InlineKeyboardButton("ʙᴀᴄᴋ", callback_data=back_target, style=ButtonStyle.PRIMARY)]]
     )
