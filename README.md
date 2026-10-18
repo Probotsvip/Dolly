@@ -1,35 +1,112 @@
 <div align="center">
 
-# 🎵 𝐃𝐎𝐋𝐋𝐘 𝐌𝐔𝐒𝐈𝐂 𝐁𝐎𝐓 🎵
-### *Ultra-Fast, High-Fidelity Telegram Voice Chat Music & Video Streaming Bot*
-
-[![Version](https://img.shields.io/badge/Version-2.5.0--Pro-blueviolet?style=for-the-badge&logo=rocket)](https://github.com/NottyBots/dollymusic)
-[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Pyrogram](https://img.shields.io/badge/Pyrogram-v2.0-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://docs.pyrogram.org/)
-[![PyTgCalls](https://img.shields.io/badge/PyTgCalls-Client-FF4500?style=for-the-badge&logo=webrtc&logoColor=white)](https://pytgcalls.github.io/)
-[![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red?style=for-the-badge&logo=lock&logoColor=white)](./LICENSE)
-[![Channel](https://img.shields.io/badge/Updates-Notty%20Bots-0088cc?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Notty_Bots)
-
-<br/>
-
+<!-- HERO BANNER -->
 <a href="https://t.me/Notty_Bots">
-  <img src="https://iili.io/nMDWjoX.jpg" alt="Dolly Music Banner" width="750" style="border-radius: 20px; box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.4);"/>
+  <img src="https://iili.io/nMDWjoX.jpg" alt="Dolly Music Banner" width="100%" style="max-width: 850px; border-radius: 20px; box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.5);"/>
 </a>
 
 <br/><br/>
 
-### 🌐 Quick Navigation
-[⚡ Key Features](#-key-features) • [🚀 Instant Deploy](#-instant-deployment) • [💻 VPS Setup](#-vps--manual-deployment) • [🐳 Docker](#-docker-deployment) • [⚙️ Configuration](#-configuration--environment-variables) • [🎮 Commands](#-available-commands) • [👑 Credits](#-credits--author)
+# 🎵 𝐃𝐎𝐋𝐋𝐘 𝐌𝐔𝐒𝐈𝐂 𝐕𝟐 🎵
+### ⚡ *The Ultimate High-Performance Telegram Voice Chat Music & Video Player* ⚡
+
+<p align="center">
+  <b>A modern, ultra-optimized streaming bot engineered with Pyrogram v2 & PyTgCalls.</b><br/>
+  <i>Ultra-fast sub-second voice chat connections, 320kbps crystal-clear audio, dynamic video streaming, multiplayer games, and futuristic inline controls.</i>
+</p>
+
+<!-- BADGES ROW -->
+<p align="center">
+  <a href="https://github.com/NottyBots/dollymusic">
+    <img src="https://img.shields.io/badge/Version-2.5.0--Pro-8A2BE2?style=for-the-badge&logo=rocket&logoColor=white" alt="Version"/>
+  </a>
+  <a href="https://www.python.org/">
+    <img src="https://img.shields.io/badge/Python-3.10%20%7C%203.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  </a>
+  <a href="https://docs.pyrogram.org/">
+    <img src="https://img.shields.io/badge/Pyrogram-v2.0-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Pyrogram"/>
+  </a>
+  <a href="https://pytgcalls.github.io/">
+    <img src="https://img.shields.io/badge/PyTgCalls-v2.0-FF4500?style=for-the-badge&logo=webrtc&logoColor=white" alt="PyTgCalls"/>
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-All%20Rights%20Reserved-red?style=for-the-badge&logo=lock&logoColor=white" alt="License"/>
+  </a>
+  <a href="https://t.me/Notty_Bots">
+    <img src="https://img.shields.io/badge/Channel-@Notty__Bots-0088cc?style=for-the-badge&logo=telegram&logoColor=white" alt="Channel"/>
+  </a>
+</p>
+
+<!-- ACTION BUTTONS BAR -->
+<p align="center">
+  <a href="https://t.me/DollyMusicBot">
+    <img src="https://img.shields.io/badge/🤖%20Try%20Live%20Demo-@DollyMusicBot-25D366?style=for-the-badge&logo=telegram&logoColor=white" height="38"/>
+  </a>
+  &nbsp;
+  <a href="https://t.me/NottySessionBot">
+    <img src="https://img.shields.io/badge/🔑%20String%20Session-@NottySessionBot-0088cc?style=for-the-badge&logo=telegram&logoColor=white" height="38"/>
+  </a>
+  &nbsp;
+  <a href="https://t.me/INNOCENT_FUCKER">
+    <img src="https://img.shields.io/badge/👑%20Contact%20Author-Jay-ff007f?style=for-the-badge&logo=telegram&logoColor=white" height="38"/>
+  </a>
+  &nbsp;
+  <a href="https://t.me/NottyBotsSupport">
+    <img src="https://img.shields.io/badge/💬%20Support%20Chat-NottyBotsSupport-orange?style=for-the-badge&logo=telegram&logoColor=white" height="38"/>
+  </a>
+</p>
+
+---
+
+### 🌐 Quick Navigation Menu
+[🤖 Live Demo Bot](#-live-demo-bot) • [🔑 String Session Generator](#-string-session-generator) • [✨ Key Features](#-key-features) • [⚙️ Variables Setup Guide](#️-complete-variables-setup-guide) • [🚀 Instant Deploy](#-one-click-cloud-deployment) • [💻 VPS Setup](#-vps--linux-server-deployment) • [🐳 Docker](#-docker-deployment) • [🎮 Commands Directory](#-available-commands) • [🆘 Help & Support](#-support--troubleshooting) • [👑 Credits & License](#-credits--author)
 
 ---
 
 </div>
 
-## 🌟 Overview
+<br/>
 
-**Dolly Music** is a state-of-the-art, ultra-optimized Telegram Music Player bot designed for high concurrency, crystal-clear 320kbps audio output, and lightning-fast streaming into Telegram Voice & Video Chats.
+## 🤖 Live Demo Bot
 
-Engineered from the ground up with **Pyrogram v2** and **PyTgCalls**, Dolly Music incorporates custom caching mechanisms, zero-latency local disk streaming, dynamic thumbnail rendering, and aesthetic inline control panels.
+Experience the speed, audio clarity, and responsive inline interface of **Dolly Music** in real time:
+
+<div align="center">
+
+| 🤖 Demo Bot Link | ➕ Add To Group | 📢 Updates & News |
+| :---: | :---: | :---: |
+| <a href="https://t.me/DollyMusicBot"><img src="https://img.shields.io/badge/Open%20Demo%20Bot-@DollyMusicBot-25D366?style=for-the-badge&logo=telegram&logoColor=white" height="35"/></a> | <a href="https://t.me/DollyMusicBot?startgroup=true"><img src="https://img.shields.io/badge/Add%20To%20Your%20Group-Click%20Here-blueviolet?style=for-the-badge&logo=telegram&logoColor=white" height="35"/></a> | <a href="https://t.me/Notty_Bots"><img src="https://img.shields.io/badge/Official%20Channel-@Notty__Bots-0088cc?style=for-the-badge&logo=telegram&logoColor=white" height="35"/></a> |
+
+</div>
+
+> 💡 **Tip:** Add **[@DollyMusicBot](https://t.me/DollyMusicBot)** to any Telegram Supergroup, grant admin rights (Voice Chat permissions), send `/play kesariya`, and listen to instant high-definition streaming!
+
+---
+
+## 🔑 String Session Generator
+
+Dolly Music requires a **Pyrogram v2** string session for the assistant userbot to join and play music in your voice chats.
+
+You can generate your string session safely and instantly using our official session bot:
+
+<div align="center">
+  <br/>
+  <a href="https://t.me/NottySessionBot">
+    <img src="https://img.shields.io/badge/⚡%20CLICK%20HERE%20TO%20GENERATE%20SESSION-@NottySessionBot-0088cc?style=for-the-badge&logo=telegram&logoColor=white" height="42"/>
+  </a>
+  <br/><br/>
+</div>
+
+### 📝 Step-by-Step Instructions:
+1. Open **[@NottySessionBot](https://t.me/NottySessionBot)** on Telegram and press `/start`.
+2. Choose **`Pyrogram v2`** from the generator menu options.
+3. Send your `API_ID` and `API_HASH` (get them from [my.telegram.org](https://my.telegram.org)).
+4. Enter your Telegram assistant phone number with your country code (e.g., `+919876543210`).
+5. Enter the Telegram OTP code received in your Telegram notifications and your 2-Step Verification password (if enabled).
+6. The bot will send your encrypted **String Session** directly to your **Saved Messages**.
+7. Copy that string and paste it into `STRING_SESSION` in your `.env` or deployment variables.
+
+> 🔒 **Security Notice:** Never share your session string with anyone. It gives full assistant userbot access to your designated Telegram account.
 
 ---
 
@@ -38,72 +115,185 @@ Engineered from the ground up with **Pyrogram v2** and **PyTgCalls**, Dolly Musi
 <table>
   <tr>
     <td width="50%">
-      <h3>⚡ Instant Stream Pipeline</h3>
-      <p>Instantaneous audio stream initialization under 1 second with local disk caching and direct high-speed audio relays.</p>
+      <h3>⚡ Instant Audio Pipeline</h3>
+      <p>Sub-second voice chat initialization powered by native <b>PyTgCalls</b> WebRTC relays and zero-latency stream caching.</p>
     </td>
     <td width="50%">
-      <h3>🎛️ Interactive Inline Controller</h3>
-      <p>Modern Telegram UI with live pause, resume, skip, mute, loop, volume, and playback seeker directly from group messages.</p>
+      <h3>🎧 Crystal Clear 320kbps Audio</h3>
+      <p>Supports high-bitrate stereo audio streaming with automatic volume normalization and dynamic equalizer filters.</p>
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <h3>🌍 Multi-Platform Audio Feeds</h3>
-      <p>Seamlessly stream from YouTube, Spotify (Tracks/Playlists/Albums), Apple Music, Resso, Soundcloud, and local Telegram audio files.</p>
+      <h3>🌍 Multi-Platform Feeds</h3>
+      <p>Stream directly from <b>YouTube</b>, <b>Spotify</b> (Tracks, Albums, Playlists), <b>Apple Music</b>, <b>SoundCloud</b>, <b>Resso</b>, and native Telegram audio files.</p>
     </td>
     <td width="50%">
-      <h3>🎨 Modern Visual Hierarchy</h3>
-      <p>Refined, clean line-by-line blockquote typography with vibrant custom buttons and responsive UI across all devices.</p>
+      <h3>🎥 HD Video Chat Playback</h3>
+      <p>Simultaneous video chat streaming with <code>/vplay</code>, dynamic frame rate adjustment, and aspect-ratio preservation.</p>
     </td>
   </tr>
   <tr>
+    <td width="50%">
+      <h3>🎯 Multiplayer Guessing Game</h3>
+      <p>Interactive group game: bot picks a secret number, players deduce with higher/lower hints, earn points, and climb chat & global leaderboards.</p>
+    </td>
+    <td width="50%">
+      <h3>🔐 CodeMind 4-Digit Deduction</h3>
+      <p>Bulls & Cows style mastermind puzzle: crack 4 distinct secret digits with position & count feedback in Solo or 15-second Group Battle lobbies.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🎛️ Interactive Inline Controls</h3>
+      <p>Vibrant inline controller with instant <b>Play, Pause, Skip, Loop, Shuffle, Mute, Volume</b>, and live track seeker.</p>
+    </td>
     <td width="50%">
       <h3>🛡️ Enterprise Group Safeguards</h3>
-      <p>Comprehensive admin validation, anti-flood protection, auto-leaving assistant logic, and automated queue cleanup.</p>
-    </td>
-    <td width="50%">
-      <h3>🌐 Multi-Assistant & Multi-Lang</h3>
-      <p>Supports multi-assistant clustering and real-time multi-language switching (English & Hindi built-in).</p>
+      <p>Built-in flood control, automated assistant auto-leave when chat is empty, global ban (GBan), and sudo authorization levels.</p>
     </td>
   </tr>
 </table>
 
 ---
 
-## 🚀 Instant Deployment
+## ⚙️ Complete Variables Setup Guide
 
-Deploy your instance of **Dolly Music** across cloud providers with a single click:
+Every single environment variable explained with **where to get it** and **how to get it**:
+
+<table>
+  <thead>
+    <tr>
+      <th width="20%">Variable Name</th>
+      <th width="15%">Requirement</th>
+      <th width="35%">Where to Get It</th>
+      <th width="30%">Step-by-Step Instructions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>API_ID</code></td>
+      <td><b>MANDATORY</b></td>
+      <td><a href="https://my.telegram.org">my.telegram.org</a></td>
+      <td>Log in with your Telegram phone number & OTP. Navigate to <b>API Development Tools</b>. Create an app (any title/shortname) and copy the integer <code>api_id</code>.</td>
+    </tr>
+    <tr>
+      <td><code>API_HASH</code></td>
+      <td><b>MANDATORY</b></td>
+      <td><a href="https://my.telegram.org">my.telegram.org</a></td>
+      <td>From the exact same screen on <b>my.telegram.org</b>, copy the 32-character hexadecimal <code>api_hash</code> string.</td>
+    </tr>
+    <tr>
+      <td><code>BOT_TOKEN</code></td>
+      <td><b>MANDATORY</b></td>
+      <td><a href="https://t.me/BotFather">@BotFather</a></td>
+      <td>Open Telegram, message <b>@BotFather</b>, send <code>/newbot</code>, choose a display name and username ending in <code>bot</code>. Copy the generated HTTP API token.</td>
+    </tr>
+    <tr>
+      <td><code>MONGO_DB_URI</code></td>
+      <td><b>MANDATORY</b></td>
+      <td><a href="https://cloud.mongodb.com">MongoDB Atlas</a></td>
+      <td>
+        1. Sign up on MongoDB Cloud.<br/>
+        2. Create a free <b>M0 Shared Cluster</b>.<br/>
+        3. Under <b>Database Access</b>, create a user with password.<br/>
+        4. Under <b>Network Access</b>, add IP <code>0.0.0.0/0</code>.<br/>
+        5. Click <b>Connect &rarr; Drivers (Python)</b>, copy the URI and insert your password.
+      </td>
+    </tr>
+    <tr>
+      <td><code>STRING_SESSION</code></td>
+      <td><b>MANDATORY</b></td>
+      <td><a href="https://t.me/NottySessionBot">@NottySessionBot</a></td>
+      <td>Open <b>@NottySessionBot</b>, click <code>/start</code>, select <b>Pyrogram v2</b>, enter your <code>API_ID</code>, <code>API_HASH</code>, phone number & OTP. Copy string from Saved Messages.</td>
+    </tr>
+    <tr>
+      <td><code>OWNER_ID</code></td>
+      <td><b>MANDATORY</b></td>
+      <td><a href="https://t.me/MissRose_bot">@MissRose_bot</a></td>
+      <td>Forward any message to <b>@MissRose_bot</b> or send <code>/id</code> to get your numeric Telegram user ID (e.g. <code>6421770811</code>).</td>
+    </tr>
+    <tr>
+      <td><code>LOGGER_ID</code></td>
+      <td><b>MANDATORY</b></td>
+      <td>Telegram Group / Channel</td>
+      <td>Create a private Telegram channel or group for logs. Add your bot as an admin. Send any message in that group and forward it to <b>@MissRose_bot</b> to get the ID (must start with <code>-100...</code>).</td>
+    </tr>
+    <tr>
+      <td><code>NOTTY_API_KEY</code></td>
+      <td><b>OPTIONAL</b></td>
+      <td><a href="https://t.me/INNOCENT_FUCKER">@INNOCENT_FUCKER</a></td>
+      <td>Ultra-fast 320kbps YouTube music stream caching relay. Contact <b>Jay (@INNOCENT_FUCKER)</b> on Telegram to request a key.</td>
+    </tr>
+    <tr>
+      <td><code>SUPPORT_CHANNEL</code></td>
+      <td>OPTIONAL</td>
+      <td>Telegram Channel</td>
+      <td>Your news or update channel link (e.g. <code>https://t.me/Notty_Bots</code>).</td>
+    </tr>
+    <tr>
+      <td><code>SUPPORT_CHAT</code></td>
+      <td>OPTIONAL</td>
+      <td>Telegram Group</td>
+      <td>Your community or support discussion group link (e.g. <code>https://t.me/NottyBotsSupport</code>).</td>
+    </tr>
+    <tr>
+      <td><code>START_IMG_URL</code></td>
+      <td>OPTIONAL</td>
+      <td>Direct Image URL</td>
+      <td>Custom banner image shown in <code>/start</code> PM greetings (e.g. <code>https://iili.io/nMDWjoX.jpg</code>).</td>
+    </tr>
+    <tr>
+      <td><code>SPOTIFY_CLIENT_ID</code></td>
+      <td>OPTIONAL</td>
+      <td><a href="https://developer.spotify.com/dashboard">Spotify Dashboard</a></td>
+      <td>Create an app in Spotify Developer Dashboard and copy Client ID for native Spotify playback.</td>
+    </tr>
+    <tr>
+      <td><code>SPOTIFY_CLIENT_SECRET</code></td>
+      <td>OPTIONAL</td>
+      <td><a href="https://developer.spotify.com/dashboard">Spotify Dashboard</a></td>
+      <td>Copy the Client Secret corresponding to your Spotify Client ID.</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## 🚀 One-Click Cloud Deployment
+
+Deploy your own instance of **Dolly Music** in seconds:
 
 <div align="center">
 
-| Platform | Deployment Method | Button |
+| Platform | Deployment Method | Action Button |
 | :---: | :---: | :---: |
-| **Heroku** | One-Click Direct Deploy | <a href="https://dashboard.heroku.com/new?template=https://github.com/NottyBots/dollymusic"><img src="https://img.shields.io/badge/Deploy%20To%20Heroku-79589F?style=for-the-badge&logo=heroku&logoColor=white"/></a> |
-| **Koyeb** | Container Cloud Deploy | <a href="https://app.koyeb.com/deploy?type=git&repository=NottyBots/dollymusic&branch=main"><img src="https://img.shields.io/badge/Deploy%20To%20Koyeb-121212?style=for-the-badge&logo=koyeb&logoColor=white"/></a> |
-| **Railway** | Cloud Infrastructure | <a href="https://railway.app/new"><img src="https://img.shields.io/badge/Deploy%20To%20Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white"/></a> |
-| **Docker** | Self-Hosted Container | <a href="#-docker-deployment"><img src="https://img.shields.io/badge/Deploy%20With%20Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/></a> |
+| **Heroku** | Direct Cloud Deploy | <a href="https://dashboard.heroku.com/new?template=https://github.com/NottyBots/dollymusic"><img src="https://img.shields.io/badge/Deploy%20To%20Heroku-79589F?style=for-the-badge&logo=heroku&logoColor=white" height="35"/></a> |
+| **Koyeb** | Git Docker Cloud | <a href="https://app.koyeb.com/deploy?type=git&repository=NottyBots/dollymusic&branch=main"><img src="https://img.shields.io/badge/Deploy%20To%20Koyeb-121212?style=for-the-badge&logo=koyeb&logoColor=white" height="35"/></a> |
+| **Railway** | Cloud Infrastructure | <a href="https://railway.app/new"><img src="https://img.shields.io/badge/Deploy%20To%20Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white" height="35"/></a> |
+| **Render** | Managed Container | <a href="https://render.com"><img src="https://img.shields.io/badge/Deploy%20To%20Render-46E3B7?style=for-the-badge&logo=render&logoColor=black" height="35"/></a> |
 
 </div>
 
 ---
 
-## 💻 VPS / Manual Deployment
+## 💻 VPS / Linux Server Deployment
 
-Deploy directly onto your Ubuntu/Debian Linux VPS in just a few minutes:
+Follow these quick commands to set up Dolly Music on an **Ubuntu / Debian** server:
 
-### 1️⃣ Update & Install System Dependencies
+### 1️⃣ Update Packages & Install System Tools
 ```bash
 sudo apt-get update -y && sudo apt-get upgrade -y
-sudo apt-get install -y python3-pip ffmpeg git aria2 wget curl tmux
+sudo apt-get install -y python3-pip ffmpeg git aria2 wget curl tmux python3-venv
 ```
 
-### 2️⃣ Clone Repository
+### 2️⃣ Clone The Repository
 ```bash
 git clone https://github.com/NottyBots/dollymusic.git
 cd dollymusic
 ```
 
-### 3️⃣ Setup Virtual Environment & Requirements
+### 3️⃣ Create Virtual Environment & Install Dependencies
 ```bash
 python3 -m venv venv
 source venv/bin/activate
@@ -111,36 +301,39 @@ pip install -U pip wheel setuptools
 pip install -r requirements.txt
 ```
 
-### 4️⃣ Configure Environment Variables
+### 4️⃣ Setup Environment Variables
 ```bash
-cp sample.env .env
+cp .env.example .env
 nano .env
 ```
-> Fill in your `API_ID`, `API_HASH`, `BOT_TOKEN`, `MONGO_DB_URI`, `OWNER_ID`, and `STRING_SESSION`.
+*(Enter your `API_ID`, `API_HASH`, `BOT_TOKEN`, `MONGO_DB_URI`, `OWNER_ID`, and `STRING_SESSION`. Press `Ctrl+O`, `Enter`, `Ctrl+X` to save and exit).*
 
-### 5️⃣ Launch Dolly Music Bot
+### 5️⃣ Run Dolly Music in Background (tmux)
 ```bash
-# Run in background via tmux session
+# Create background tmux session
 tmux new-session -s dolly
+
+# Activate environment and start
+source venv/bin/activate
 bash start
 ```
-*(Detach tmux session using `Ctrl+B` then `D`)*
+> 💡 *To leave the bot running in the background, press `Ctrl+B` then `D`. To reattach later, type `tmux attach-session -t dolly`.*
 
 ---
 
 ## 🐳 Docker Deployment
 
-For containerized, zero-downtime production setups:
+For clean, production-grade containerized deployments:
 
 ```bash
 # 1. Clone repository
 git clone https://github.com/NottyBots/dollymusic.git && cd dollymusic
 
-# 2. Configure variables
-cp sample.env .env
+# 2. Setup your .env file
+cp .env.example .env
 nano .env
 
-# 3. Build & Run Container
+# 3. Build & Run Docker Container
 docker build -t dollymusic .
 docker run -d \
   --name dolly-music \
@@ -149,67 +342,131 @@ docker run -d \
   dollymusic
 ```
 
-#### 🛠️ Essential Docker Management Commands
+### 🛠️ Useful Docker Commands
 ```bash
-docker logs -f dolly-music        # View live real-time logs
-docker restart dolly-music       # Restart container
-docker stop dolly-music          # Stop container
-docker update --restart=always dolly-music
+docker logs -f dolly-music       # View real-time logs
+docker restart dolly-music      # Restart bot container
+docker stop dolly-music         # Stop bot container
 ```
-
----
-
-## ⚙️ Configuration & Environment Variables
-
-| Variable | Description | Mandatory | Example / Default |
-| :--- | :--- | :---: | :--- |
-| `API_ID` | Telegram API identifier from [my.telegram.org](https://my.telegram.org) | **YES** | `1234567` |
-| `API_HASH` | Telegram API Hash from [my.telegram.org](https://my.telegram.org) | **YES** | `abcdef123456...` |
-| `BOT_TOKEN` | Bot authorization token from [@BotFather](https://t.me/BotFather) | **YES** | `781293:AA...` |
-| `MONGO_DB_URI` | MongoDB Atlas database connection string | **YES** | `mongodb+srv://user:pass@cluster...` |
-| `OWNER_ID` | Telegram numerical ID of primary bot owner | **YES** | `8418648785` |
-| `STRING_SESSION` | Pyrogram V2 session string for Assistant userbot | **YES** | `BAHVMU...` |
-| `LOGGER_ID` | Telegram Group/Channel ID for logs and error dumps | **YES** | `-1002023049910` |
-| `NOTTY_API_KEY` | Ultra-fast audio resolver API key | **OPTIONAL** | `ntapi_...` |
-| `START_IMG_URL` | Image URL displayed in `/start` greeting message | **OPTIONAL** | `https://iili.io/nMDWjoX.jpg` |
-| `SUPPORT_CHANNEL`| Telegram channel link for official updates | **OPTIONAL** | `https://t.me/Notty_Bots` |
-| `SUPPORT_CHAT` | Telegram group link for user support | **OPTIONAL** | `https://t.me/NottyBotsSupport` |
 
 ---
 
 ## 🎮 Available Commands
 
-### 🎧 User Playback Commands
-* `/play <song name or link>` — Streams requested audio in group voice chat.
-* `/vplay <video name or link>` — Streams requested video in group video chat.
-* `/queue` — Displays currently queued songs with estimated playback times.
-* `/ping` — Checks bot latency and uptime metrics.
-* `/help` — Opens the interactive categorized command directory.
+<details open>
+<summary><b>🎧 Playback Commands (Group & Private)</b></summary>
+<br/>
 
-### 🛡️ Admin & Control Commands
-* `/pause` — Pauses current voice chat stream.
-* `/resume` — Resumes paused voice chat stream.
-* `/skip` — Skips the current track to the next song in queue.
-* `/stop` or `/end` — Stops stream, clears playlist, and leaves voice chat.
-* `/shuffle` — Shuffles active songs in queue.
-* `/seek <seconds>` — Seeks audio playback forward/backward.
-* `/player` — Opens interactive inline controller buttons.
+* `/play <song name or link>` — Plays audio track in group voice chat.
+* `/vplay <video name or link>` — Streams video in group video chat.
+* `/cplay` — Streams audio directly into connected channel voice chat.
+* `/cvplay` — Streams video directly into connected channel video chat.
+* `/queue` — Displays active playlist and upcoming songs.
+* `/ping` — Checks bot latency, server load, and uptime.
+* `/help` — Opens the comprehensive interactive categorized help panel.
+* `/about` or `/repo` — Displays developer credits, channel updates, and version information.
 
-### 👑 Sudo & Owner Commands
-* `/restart` — Restarts the bot and reload plugins.
-* `/update` — Fetches upstream git updates and auto-syncs.
-* `/stats` — Displays hardware, server load, and database statistics.
-* `/gban <user>` — Globally bans malicious users across all bot groups.
-* `/broadcast <message>` — Broadcasts announcement to all connected chats.
+</details>
 
-### 🎯 Multiplayer Number Guessing Game
-* `/guess` (or `/guess [max]`) — Starts a multiplayer challenge in the group (default range 1–50, 5 attempts per player).
-* `/g <number>` (or send raw number) — Submits your guess when a challenge is active.
-* `/guessstatus` — Displays active challenge status, time left, and winners (never leaks answer).
+<details>
+<summary><b>🛡️ Admin & Voice Chat Controller Commands</b></summary>
+<br/>
+
+* `/pause` — Pauses the active audio/video stream.
+* `/resume` — Resumes the paused audio/video stream.
+* `/skip` — Skips the current track to the next song in the queue.
+* `/end` or `/stop` — Stops playback, clears the queue, and leaves voice chat.
+* `/shuffle` — Randomizes the current song queue.
+* `/seek <seconds>` — Seeks stream forward or backward by the specified seconds.
+* `/speed` or `/cspeed` — Adjusts stream playback speed (0.5x, 1.0x, 1.5x, 2.0x).
+* `/player` — Opens the interactive inline stream control buttons.
+* `/reload` — Refreshes the chat admin cache.
+
+</details>
+
+<details>
+<summary><b>🎯 Multiplayer Number Guessing Game Commands</b></summary>
+<br/>
+
+* `/guess` (or `/guess [max]`) — Starts a group guessing challenge (default 1–50, 5 attempts).
+* `/g <number>` (or send raw number) — Submits your guess.
+* `/guessstatus` — Checks current challenge status, remaining attempts, and winners.
 * `/guessme` — Displays your personal remaining attempts, guesses, and points.
-* `/guesslb` — Displays group leaderboard (`/guesslb global` for global top players).
-* `/guesscancel` — Cancels active challenge (restricted to creator, group admins, sudoers).
-* `/guesshelp` — Explains rules, higher/lower hints, and the 100–20 pts scoring schedule.
+* `/guesslb` — Displays group leaderboard (`/guesslb global` for worldwide top players).
+* `/guesscancel` — Cancels active game (creator, admins, sudoers only).
+* `/guesshelp` — Explains rules and the 100 to 20 pts scoring system.
+
+</details>
+
+<details>
+<summary><b>🔐 Multiplayer CodeMind Deduction Game Commands</b></summary>
+<br/>
+
+* `/cm` (or `/codemind`) — Launches CodeMind main menu or group battle round.
+* `/cm solo` — Starts a private solo challenge in bot PM (8 attempts max).
+* `/cm battle` — Starts a multiplayer group battle with a 15-second join window.
+* `/cm join` — Joins the 15-second battle lobby.
+* `/c <4-digits>` (or direct 4 digits) — Submits your 4-digit code guess (e.g. `/c 1234`).
+* `/cm status` — Displays active game status, remaining time, and solvers.
+* `/cm me` — Shows your guess history and all-time deduction statistics.
+* `/cm lb` — Displays group leaderboard (`/cm lb global` for global standings).
+* `/cm cancel` — Cancels current session without awarding points.
+
+</details>
+
+<details>
+<summary><b>👑 Sudo & Bot Management Commands</b></summary>
+<br/>
+
+* `/restart` — Restarts the bot process cleanly.
+* `/update` — Pulls latest upstream git updates and auto-syncs.
+* `/stats` — Displays server hardware, RAM, CPU, and database metrics.
+* `/gban <user>` — Globally bans malicious users across all bot groups.
+* `/ungban <user>` — Lifts global ban from a user.
+* `/broadcast <message>` — Broadcasts an announcement to all served chats and users.
+* `/dropevent` — Triggers a 2x jackpot surprise guessing event in the chat.
+
+</details>
+
+---
+
+## 🆘 Support & Troubleshooting
+
+If you encounter **any error, deployment issue, crash, or setup question**, feel free to reach out directly:
+
+<div align="center">
+
+<table style="border-collapse: collapse; border: none; max-width: 700px;">
+  <tr style="border: none;">
+    <td align="center" style="border: none; padding: 15px;">
+      <a href="https://t.me/INNOCENT_FUCKER">
+        <img src="https://img.shields.io/badge/👑%20Direct%20Contact-Jay%20(@INNOCENT__FUCKER)-ff007f?style=for-the-badge&logo=telegram&logoColor=white" height="42"/>
+      </a>
+      <br/>
+      <b>Developer & Lead Coder</b>
+    </td>
+    <td align="center" style="border: none; padding: 15px;">
+      <a href="https://t.me/NottyBotsSupport">
+        <img src="https://img.shields.io/badge/💬%20Support%20Group-NottyBotsSupport-28a745?style=for-the-badge&logo=telegram&logoColor=white" height="42"/>
+      </a>
+      <br/>
+      <b>24/7 Community Help</b>
+    </td>
+    <td align="center" style="border: none; padding: 15px;">
+      <a href="https://t.me/Notty_Bots">
+        <img src="https://img.shields.io/badge/📢%20Updates-Notty%20Bots-0088cc?style=for-the-badge&logo=telegram&logoColor=white" height="42"/>
+      </a>
+      <br/>
+      <b>Announcements & Fixes</b>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <i>"Facing any setup problems or bugs? Send a message directly to <b>Jay</b> on Telegram — we are always here to help you get your bot up and running!"</i>
+</p>
+
+</div>
 
 ---
 
