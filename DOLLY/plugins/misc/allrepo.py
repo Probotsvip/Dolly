@@ -59,18 +59,25 @@ def get_all_repository_info(github_username):
     github_api_url = f"https://api.github.com/users/{github_username}/repos"
 
     # Perform the request to the GitHub API
-    response = requests.get(github_api_url)
+    response = requests.get(github_api_url, timeout=10)
     data = response.json()
+
+    if not isinstance(data, list):
+        return f"User '{github_username}' not found or GitHub rate limit reached."
+
+    if not data:
+        return f"No public repositories found for user '{github_username}'."
 
     # Extract relevant information from the response
     repo_info = "\n\n".join([
-        f"Repository: {repo['full_name']}\n"
-        f"Description: {repo['description']}\n"
-        f"Stars: {repo['stargazers_count']}\n"
-        f"Forks: {repo['forks_count']}\n"
-        f"URL: {repo['html_url']}"
+        f"Repository: {repo.get('full_name', '')}\n"
+        f"Description: {repo.get('description', 'None')}\n"
+        f"Stars: {repo.get('stargazers_count', 0)}\n"
+        f"Forks: {repo.get('forks_count', 0)}\n"
+        f"URL: {repo.get('html_url', '')}"
         for repo in data
     ])
+    return repo_info
 
 # ============================================================================
 # End of file | © 2026 Jay (@INNOCENT_FUCKER) | Notty Bots (@Notty_Bots)

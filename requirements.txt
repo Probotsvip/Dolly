@@ -26,7 +26,6 @@ tgcrypto
 gpytranslate
 uvloop==0.21.0; sys_platform != "win32"
 MukeshAPI
-search_engine_parser
 googlesearch-python
 youtube-search-python
 spotipy

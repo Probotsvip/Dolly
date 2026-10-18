@@ -35,55 +35,51 @@ from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 @app.on_message(filters.command(["github", "git"]))
 async def github(_, message):
     if len(message.command) != 2:
-        await message.reply_text("/git TeamNotty")
-        return
+        return await message.reply_text("<blockquote><b>💡 ᴜsᴀɢᴇ:</b> <code>/git [ɢɪᴛʜᴜʙ_ᴜsᴇʀɴᴀᴍᴇ]</code>\n<b>ᴇ.ɢ. :</b> <code>/git NottyBots</code></blockquote>")
 
-    username = message.text.split(None, 1)[1]
+    username = message.text.split(None, 1)[1].strip()
     URL = f'https://api.github.com/users/{username}'
 
     async with aiohttp.ClientSession() as session:
         async with session.get(URL) as request:
             if request.status == 404:
-                return await message.reply_text("404")
+                return await message.reply_text(f"<blockquote>❌ <b>ɢɪᴛʜᴜʙ ᴜsᴇʀ '{username}' ɴᴏᴛ ғᴏᴜɴᴅ.</b></blockquote>")
+            if request.status != 200:
+                return await message.reply_text(f"<blockquote>❌ <b>ɢɪᴛʜᴜʙ ᴀᴘɪ ᴇʀʀᴏʀ: {request.status}</b></blockquote>")
 
             result = await request.json()
 
-            try:
-                url = result['html_url']
-                name = result['name']
-                company = result['company']
-                bio = result['bio']
-                created_at = result['created_at']
-                avatar_url = result['avatar_url']
-                blog = result['blog']
-                location = result['location']
-                repositories = result['public_repos']
-                followers = result['followers']
-                following = result['following']
+    url = result.get('html_url', f"https://github.com/{username}")
+    name = result.get('name') or username
+    company = result.get('company') or "None"
+    bio = result.get('bio') or "No bio available"
+    created_at = result.get('created_at', 'Unknown')
+    avatar_url = result.get('avatar_url')
+    blog = result.get('blog') or "None"
+    location = result.get('location') or "None"
+    repositories = result.get('public_repos', 0)
+    followers = result.get('followers', 0)
+    following = result.get('following', 0)
 
-                caption = f"""ɢɪᴛʜᴜʙ ɪɴғᴏ ᴏғ {name}
-                
-ᴜsᴇʀɴᴀᴍᴇ: {username}
-ʙɪᴏ: {bio}
-ʟɪɴᴋ: [Here]({url})
-ᴄᴏᴍᴩᴀɴʏ: {company}
-ᴄʀᴇᴀᴛᴇᴅ ᴏɴ: {created_at}
-ʀᴇᴩᴏsɪᴛᴏʀɪᴇs: {repositories}
-ʙʟᴏɢ: {blog}
-ʟᴏᴄᴀᴛɪᴏɴ: {location}
-ғᴏʟʟᴏᴡᴇʀs: {followers}
-ғᴏʟʟᴏᴡɪɴɢ: {following}"""
+    caption = f"""<blockquote><b>⚡ ɢɪᴛʜᴜʙ ɪɴғᴏ : {name}</b>
 
-            except Exception as e:
-                print(str(e))
-                pass
+<b>👤 ᴜsᴇʀɴᴀᴍᴇ :</b> <code>{username}</code>
+<b>📝 ʙɪᴏ :</b> {bio}
+<b>🔗 ᴘʀᴏғɪʟᴇ :</b> <a href="{url}">[ ᴛᴀᴘ ʜᴇʀᴇ ]</a>
+<b>🏢 ᴄᴏᴍᴘᴀɴʏ :</b> {company}
+<b>📅 ᴄʀᴇᴀᴛᴇᴅ ᴏɴ :</b> <code>{created_at}</code>
+<b>📦 ʀᴇᴘᴏsɪᴛᴏʀɪᴇs :</b> <code>{repositories}</code>
+<b>🌐 ʙʟᴏɢ :</b> {blog}
+<b>📍 ʟᴏᴄᴀᴛɪᴏɴ :</b> {location}
+<b>👥 ғᴏʟʟᴏᴡᴇʀs :</b> <code>{followers}</code> | <b>ғᴏʟʟᴏᴡɪɴɢ :</b> <code>{following}</code></blockquote>"""
 
-    
-    close_button = InlineKeyboardButton("ᴄʟᴏsᴇ", callback_data="close")
+    close_button = InlineKeyboardButton("🗑 ᴄʟᴏsᴇ", callback_data="close")
     inline_keyboard = InlineKeyboardMarkup([[close_button]])
 
-    
-    await message.reply_photo(photo=avatar_url, caption=caption, reply_markup=inline_keyboard)
+    if avatar_url:
+        await message.reply_photo(photo=avatar_url, caption=caption, reply_markup=inline_keyboard)
+    else:
+        await message.reply_text(caption, reply_markup=inline_keyboard, disable_web_page_preview=True)
 
 # ============================================================================
 # End of file | © 2026 Jay (@INNOCENT_FUCKER) | Notty Bots (@Notty_Bots)

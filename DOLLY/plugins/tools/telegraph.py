@@ -33,13 +33,15 @@ import requests
 def upload_file(file_path):
     url = "https://catbox.moe/user/api.php"
     data = {"reqtype": "fileupload", "json": "true"}
-    files = {"fileToUpload": open(file_path, "rb")}
-    response = requests.post(url, data=data, files=files)
-
-    if response.status_code == 200:
-        return True, response.text.strip()
-    else:
-        return False, f"ᴇʀʀᴏʀ: {response.status_code} - {response.text}"
+    try:
+        with open(file_path, "rb") as f:
+            response = requests.post(url, data=data, files={"fileToUpload": f}, timeout=60)
+        if response.status_code == 200:
+            return True, response.text.strip()
+        else:
+            return False, f"ᴇʀʀᴏʀ: {response.status_code} - {response.text}"
+    except Exception as err:
+        return False, f"ᴇʀʀᴏʀ: {err}"
 
 
 @app.on_message(filters.command(["tgm", "tgt", "telegraph", "tl"]))
@@ -70,6 +72,7 @@ async def get_link_group(client, message):
             except Exception:
                 pass
 
+        local_path = None
         try:
             local_path = await media.download(progress=progress)
             await text.edit_text("📤 Uᴘʟᴏᴀᴅɪɴɢ ᴛᴏ ᴛᴇʟᴇɢʀᴀᴘʜ...")
@@ -95,17 +98,19 @@ async def get_link_group(client, message):
                     f"ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜɪʟᴇ ᴜᴘʟᴏᴀᴅɪɴɢ ʏᴏᴜʀ ғɪʟᴇ\n{upload_path}"
                 )
 
-            try:
-                os.remove(local_path)
-            except Exception:
-                pass
+            if local_path and os.path.exists(local_path):
+                try:
+                    os.remove(local_path)
+                except Exception:
+                    pass
 
         except Exception as e:
             await text.edit_text(f"❌ Fɪʟᴇ ᴜᴘʟᴏᴀᴅ ғᴀɪʟᴇᴅ\n\n<i>Rᴇᴀsᴏɴ: {e}</i>")
-            try:
-                os.remove(local_path)
-            except Exception:
-                pass
+            if local_path and os.path.exists(local_path):
+                try:
+                    os.remove(local_path)
+                except Exception:
+                    pass
             return
     except Exception:
         pass

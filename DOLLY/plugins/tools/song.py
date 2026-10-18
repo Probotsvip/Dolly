@@ -94,9 +94,16 @@ async def song_download(client, message: Message):
         cleanup_audio = False
 
         if not audio_file:
+            dl_dir = getattr(config, "DOWNLOAD_DIR", "downloads")
+            try:
+                os.makedirs(dl_dir, exist_ok=True)
+            except Exception:
+                dl_dir = "downloads"
+                os.makedirs(dl_dir, exist_ok=True)
+
             ydl_opts = {
                 "format": "bestaudio[ext=m4a]/bestaudio/best",
-                "outtmpl": f"/root/nottybots/ytapi/downloads/{vid}.%(ext)s",
+                "outtmpl": os.path.join(dl_dir, f"{vid}.%(ext)s"),
                 "quiet": True,
                 "no_warnings": True,
             }
