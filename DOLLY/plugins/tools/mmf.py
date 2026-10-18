@@ -36,19 +36,24 @@ async def mmf(_, message: Message):
     reply_message = message.reply_to_message
 
     if len(message.text.split()) < 2:
-        await message.reply_text("**Give me text after /mmf to memify.**")
-        return
+        return await message.reply_text("<blockquote><b>💡 ᴜsᴀɢᴇ :</b> <code>/mmf [ᴛᴇxᴛ]</code> (ʀᴇᴘʟʏ ᴛᴏ ɪᴍᴀɢᴇ/sᴛɪᴄᴋᴇʀ)</blockquote>")
+    if not reply_message or not (reply_message.photo or reply_message.sticker or reply_message.document):
+        return await message.reply_text("<blockquote>❌ <b>ᴘʟᴇᴀsᴇ ʀᴇᴘʟʏ ᴛᴏ ᴀ ᴘʜᴏᴛᴏ ᴏʀ sᴛɪᴄᴋᴇʀ ᴛᴏ ᴍᴇᴍɪғʏ ɪᴛ.</b></blockquote>")
 
-    msg = await message.reply_text("**Memifying this image! ✊🏻**")
-    text = message.text.split(None, 1)[1]
-    file = await app.download_media(reply_message)
+    msg = await message.reply_text("<b>🎨 ᴍᴇᴍɪғʏɪɴɢ ᴛʜɪs ɪᴍᴀɢᴇ...</b>")
+    try:
+        text = message.text.split(None, 1)[1]
+        file = await app.download_media(reply_message)
+        if not file or not os.path.exists(file):
+            return await msg.edit("<blockquote>❌ <b>ғᴀɪʟᴇᴅ ᴛᴏ ᴅᴏᴡɴʟᴏᴀᴅ ᴍᴇᴅɪᴀ.</b></blockquote>")
 
-    meme = await drawText(file, text)
-    await app.send_document(chat_id, document=meme)
-
-    await msg.delete()
-
-    os.remove(meme)
+        meme = await drawText(file, text)
+        await app.send_document(chat_id, document=meme)
+        await msg.delete()
+        if os.path.exists(meme):
+            os.remove(meme)
+    except Exception as e:
+        await msg.edit(f"<blockquote>❌ <b>ᴇʀʀᴏʀ:</b> <code>{e}</code></blockquote>")
 
 
 async def drawText(image_path, text):

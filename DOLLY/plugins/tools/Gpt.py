@@ -55,6 +55,20 @@ async def chatgpt_chat(bot, message):
         await message.reply_text(f"<blockquote>❖ ғᴀɪʟᴇᴅ ᴛᴏ ɢᴇᴛ ʀᴇsᴘᴏɴsᴇ: {e}</blockquote>")
 
 
+@app.on_message(filters.command(["advice"]) & ~BANNED_USERS)
+async def advice_handler(bot, message):
+    import requests
+    await bot.send_chat_action(message.chat.id, ChatAction.TYPING)
+    try:
+        res = requests.get("https://api.adviceslip.com/advice", timeout=5).json()
+        advice = res.get("slip", {}).get("advice", "Always believe in yourself!")
+        await message.reply_text(
+            f"<blockquote>💡 <b>ʀᴀɴᴅᴏᴍ ᴀᴅᴠɪᴄᴇ</b>\n\n<i>\"{advice}\"</i>\n\n❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » @Notty_Bots</blockquote>"
+        )
+    except Exception as e:
+        await message.reply_text("<blockquote>Never give up, great things take time!</blockquote>")
+
+
 __MODULE__ = "CʜᴀᴛGᴘᴛ"
 __HELP__ = """
 /advice - ɢᴇᴛ ʀᴀɴᴅᴏᴍ ᴀᴅᴠɪᴄᴇ ʙʏ ʙᴏᴛ

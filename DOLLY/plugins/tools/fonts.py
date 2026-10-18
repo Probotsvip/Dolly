@@ -31,6 +31,11 @@ from DOLLY import app
 
 @app.on_message(filters.command(["font", "fonts"]))
 async def style_buttons(c, m, cb=False):
+    if len(m.command) < 2:
+        return await m.reply_text(
+            "<blockquote><b>💡 ᴜsᴀɢᴇ :</b> <code>/font [ʏᴏᴜʀ ᴛᴇxᴛ]</code>\n"
+            "<b>ᴇ.ɢ. :</b> <code>/font Dolly Music</code></blockquote>"
+        )
     text = m.text.split(' ',1)[1]
     buttons = [
         [

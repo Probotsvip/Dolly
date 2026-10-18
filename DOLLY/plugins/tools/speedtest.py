@@ -34,20 +34,16 @@ from DOLLY.misc import SUDOERS
 from DOLLY.utils.decorators.language import language
 
 
-def testspeed(m, _):
+def testspeed():
     try:
-        test = speedtest.Speedtest()
+        test = speedtest.Speedtest(secure=True)
         test.get_best_server()
-        m = m.edit_text(_["server_12"])
         test.download()
-        m = m.edit_text(_["server_13"])
         test.upload()
         test.results.share()
-        result = test.results.dict()
-        m = m.edit_text(_["server_14"])
+        return test.results.dict()
     except Exception as e:
-        return m.edit_text(f"<code>{e}</code>")
-    return result
+        return str(e)
 
 
 @app.on_message(
@@ -60,19 +56,24 @@ def testspeed(m, _):
 async def speedtest_function(client, message: Message, _):
     m = await message.reply_text(_["server_11"])
     loop = asyncio.get_event_loop()
-    result = await loop.run_in_executor(None, testspeed, m, _)
-    output = _["server_15"].format(
-        result["client"]["isp"],
-        result["client"]["country"],
-        result["server"]["name"],
-        result["server"]["country"],
-        result["server"]["cc"],
-        result["server"]["sponsor"],
-        result["server"]["latency"],
-        result["ping"],
-    )
-    msg = await message.reply_photo(photo=result["share"], caption=output)
-    await m.delete()
+    result = await loop.run_in_executor(None, testspeed)
+    if isinstance(result, str):
+        return await m.edit_text(f"<blockquote>❌ <b>sᴘᴇᴇᴅᴛᴇsᴛ ғᴀɪʟᴇᴅ:</b> <code>{result}</code></blockquote>")
+    try:
+        output = _["server_15"].format(
+            result["client"]["isp"],
+            result["client"]["country"],
+            result["server"]["name"],
+            result["server"]["country"],
+            result["server"]["cc"],
+            result["server"]["sponsor"],
+            result["server"]["latency"],
+            result["ping"],
+        )
+        await message.reply_photo(photo=result["share"], caption=output)
+        await m.delete()
+    except Exception as e:
+        await m.edit_text(f"<blockquote>❌ <b>ᴇʀʀᴏʀ:</b> <code>{e}</code></blockquote>")
 
 # ============================================================================
 # End of file | © 2026 Jay (@INNOCENT_FUCKER) | Notty Bots (@Notty_Bots)

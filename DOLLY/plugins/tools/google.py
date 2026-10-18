@@ -42,46 +42,64 @@ async def google(bot, message):
         user_input = message.reply_to_message.text
     else:
         user_input = " ".join(message.command[1:])
-    b = await message.reply_text("Sᴇᴀʀᴄʜɪɴɢ ᴏɴ Gᴏᴏɢʟᴇ....")
+    b = await message.reply_text("🔍 <b>sᴇᴀʀᴄʜɪɴɢ ᴏɴ ɢᴏᴏɢʟᴇ...</b>")
     try:
-        a = search(user_input, advanced=True)
-        txt = f"Search Query: {user_input}\n\nresults"
+        a = search(user_input, advanced=True, num_results=5)
+        txt = f"<blockquote>🔍 <b>ɢᴏᴏɢʟᴇ sᴇᴀʀᴄʜ:</b> <code>{user_input}</code>\n\n"
+        count = 0
         for result in a:
-            txt += f"\n\n[❍ {result.title}]({result.url})\n<b>{result.description}</b>"
+            if count >= 5:
+                break
+            txt += f"• <a href='{result.url}'><b>{result.title}</b></a>\n<i>{result.description}</i>\n\n"
+            count += 1
+        if count == 0:
+            txt += "<i>ɴᴏ ʀᴇsᴜʟᴛs ғᴏᴜɴᴅ.</i>\n\n"
+        txt += "❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » @Notty_Bots</blockquote>"
         await b.edit(
             txt,
             disable_web_page_preview=True,
         )
     except Exception as e:
-        await b.edit(e)
+        await b.edit(f"<blockquote>❌ <b>sᴇᴀʀᴄʜ ᴇʀʀᴏʀ:</b> {e}</blockquote>")
         logging.exception(e)
 
 
 @app.on_message(filters.command(["app", "apps"]))
-async def app(bot, message):
+async def playstore_app_search(bot, message):
     if len(message.command) < 2 and not message.reply_to_message:
-        await message.reply_text("Example:\n\n`/app Free Fire`")
+        await message.reply_text("<b>💡 ᴇxᴀᴍᴘʟᴇ:</b>\n\n<code>/app Telegram</code>")
         return
 
     if message.reply_to_message and message.reply_to_message.text:
         user_input = message.reply_to_message.text
     else:
         user_input = " ".join(message.command[1:])
-    cbb = await message.reply_text("**Sᴇᴀʀᴄʜɪɴɢ ᴏɴ Pʟᴀʏ Sᴛᴏʀᴇ....**")
-    a = await SafoneAPI().apps(user_input, 1)
-    b = a["results"][0]
-    icon = b["icon"]
-    id = b["id"]
-    link = b["link"]
-    ca = b["description"]
-    title = b["title"]
-    dev = b["developer"]
-    info = f"<b>[ᴛɪᴛʟᴇ : {title}]({link})</b>\n<b>ɪᴅ</b>: <code>{id}</code>\n<b>ᴅᴇᴠᴇʟᴏᴘᴇʀ</b> : {dev}\n<b>ᴅᴇsᴄʀɪᴘᴛɪᴏɴ </b>: {ca}"
+    cbb = await message.reply_text("🔍 <b>sᴇᴀʀᴄʜɪɴɢ ᴏɴ ᴘʟᴀʏ sᴛᴏʀᴇ...</b>")
     try:
-        await message.reply_photo(icon, caption=info)
-        await cbb.delete()
+        a = await SafoneAPI().apps(user_input, 1)
+        if not a or not a.get("results"):
+            return await cbb.edit("<blockquote>❌ <b>ɴᴏ ᴀᴘᴘ ғᴏᴜɴᴅ ᴏɴ ᴘʟᴀʏ sᴛᴏʀᴇ.</b></blockquote>")
+        b = a["results"][0]
+        icon = b.get("icon", "")
+        id = b.get("id", "")
+        link = b.get("link", "")
+        ca = b.get("description", "")[:400]
+        title = b.get("title", "App")
+        dev = b.get("developer", "Unknown")
+        info = (
+            f"<blockquote>📱 <b><a href='{link}'>{title}</a></b>\n\n"
+            f"<b>ɪᴅ :</b> <code>{id}</code>\n"
+            f"<b>ᴅᴇᴠᴇʟᴏᴘᴇʀ :</b> {dev}\n"
+            f"<b>ᴅᴇsᴄʀɪᴘᴛɪᴏɴ :</b> {ca}...\n\n"
+            f"❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » @Notty_Bots</blockquote>"
+        )
+        if icon:
+            await message.reply_photo(icon, caption=info)
+            await cbb.delete()
+        else:
+            await cbb.edit(info, disable_web_page_preview=True)
     except Exception as e:
-        await message.reply_text(e)
+        await cbb.edit(f"<blockquote>❌ <b>ᴇʀʀᴏʀ:</b> {e}</blockquote>")
 
 
 __MODULE__ = "Gᴏᴏɢʟᴇ"

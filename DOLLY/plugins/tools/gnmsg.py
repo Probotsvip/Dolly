@@ -30,17 +30,19 @@ from DOLLY import app
 
 
 @app.on_message(filters.command(["gn","n","oodnight","ood Night","ood night"], prefixes=["/","g","G"]))
-def goodnight_command_handler(_, message):
-    sender = message.from_user.mention
+async def goodnight_command_handler(_, message):
+    sender = message.from_user.mention if message.from_user else "Friend"
     send_sticker = random.choice([True, False])
     if send_sticker:
         sticker_id = get_random_sticker()
-        app.send_sticker(message.chat.id, sticker_id)
-        message.reply_text(f"**Goodnight, {sender}! Sleep tight. 🌙**")
+        try:
+            await app.send_sticker(message.chat.id, sticker_id)
+        except Exception:
+            pass
+        await message.reply_text(f"<blockquote>🌙 <b>ɢᴏᴏᴅɴɪɢʜᴛ, {sender}! sʟᴇᴇᴘ ᴛɪɢʜᴛ. ✨</b>\n\n❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » @Notty_Bots</blockquote>")
     else:
         emoji = get_random_emoji()
-        app.send_message(message.chat.id, emoji)
-        message.reply_text(f"**Goodnight, {sender}! Sleep tight. {emoji}**")
+        await message.reply_text(f"<blockquote>{emoji} <b>ɢᴏᴏᴅɴɪɢʜᴛ, {sender}! sʟᴇᴇᴘ ᴛɪɢʜᴛ. ✨</b>\n\n❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » @Notty_Bots</blockquote>")
 
 
 def get_random_sticker():

@@ -27,20 +27,23 @@ from pyrogram import Client, filters
 from pyrogram.enums import ButtonStyle
 from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton, Message
 from pyrogram.errors import ChatAdminRequired, UserNotParticipant, ChatWriteForbidden
+import os
+from os import getenv
 from DOLLY import app
 
-MUST_JOIN = "Notty_Bots"
+MUST_JOIN = getenv("MUST_JOIN", "Notty_Bots")
 
 
 @app.on_message(filters.incoming & filters.private, group=-1)
 async def must_join_channel(app: Client, msg: Message):
-    if not MUST_JOIN:
+    if not MUST_JOIN or MUST_JOIN.lower() in ("false", "no", "0", "none", "off"):
         return
+    channel = MUST_JOIN.lstrip("@")
     try:
         try:
-            await app.get_chat_member(MUST_JOIN, msg.from_user.id)
+            await app.get_chat_member(channel, msg.from_user.id)
         except UserNotParticipant:
-            link = f"https://t.me/{MUST_JOIN}"
+            link = f"https://t.me/{channel}"
             support_link = "https://t.me/NottyBotsSupport"
             try:
                 caption = (

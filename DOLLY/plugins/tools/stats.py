@@ -59,22 +59,36 @@ async def stats_global(client, message: Message, _):
 @languageCB
 async def home_stats(client, CallbackQuery, _):
     upl = stats_buttons(_, True if CallbackQuery.from_user.id in SUDOERS else False)
-    await CallbackQuery.edit_message_text(
-        text=_["gstats_2"].format(app.mention),
-        reply_markup=upl,
-    )
+    try:
+        await CallbackQuery.edit_message_caption(
+            caption=_["gstats_2"].format(app.mention),
+            reply_markup=upl,
+        )
+    except Exception:
+        try:
+            await CallbackQuery.edit_message_text(
+                text=_["gstats_2"].format(app.mention),
+                reply_markup=upl,
+            )
+        except Exception:
+            pass
 
 
 @app.on_callback_query(filters.regex("TopOverall") & ~BANNED_USERS)
 @languageCB
 async def overall_stats(client, CallbackQuery, _):
-    await CallbackQuery.answer()
     upl = back_stats_buttons(_)
     try:
         await CallbackQuery.answer()
     except:
         pass
-    await CallbackQuery.edit_message_text(_["gstats_1"].format(app.mention))
+    try:
+        await CallbackQuery.edit_message_caption(_["gstats_1"].format(app.mention))
+    except Exception:
+        try:
+            await CallbackQuery.edit_message_text(_["gstats_1"].format(app.mention))
+        except Exception:
+            pass
     served_chats = len(await get_served_chats())
     served_users = len(await get_served_users())
     text = _["gstats_3"].format(
@@ -107,7 +121,13 @@ async def bot_stats(client, CallbackQuery, _):
         await CallbackQuery.answer()
     except:
         pass
-    await CallbackQuery.edit_message_text(_["gstats_1"].format(app.mention))
+    try:
+        await CallbackQuery.edit_message_caption(_["gstats_1"].format(app.mention))
+    except Exception:
+        try:
+            await CallbackQuery.edit_message_text(_["gstats_1"].format(app.mention))
+        except Exception:
+            pass
     p_core = psutil.cpu_count(logical=False)
     t_core = psutil.cpu_count(logical=True)
     ram = str(round(psutil.virtual_memory().total / (1024.0**3))) + " ɢʙ"

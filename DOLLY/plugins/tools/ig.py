@@ -45,35 +45,39 @@ async def download_instagram_video(client, message):
         return await message.reply_text(
             "Tʜᴇ ᴘʀᴏᴠɪᴅᴇᴅ URL ɪs ɴᴏᴛ ᴀ ᴠᴀʟɪᴅ Iɴsᴛᴀɢʀᴀᴍ URL😅😅"
         )
-    a = await message.reply_text("ᴘʀᴏᴄᴇssɪɴɢ...")
+    a = await message.reply_text("<b>📥 ᴅᴏᴡɴʟᴏᴀᴅɪɴɢ ɪɴsᴛᴀɢʀᴀᴍ ʀᴇᴇʟ...</b>")
     api_url = f"https://insta-dl.hazex.workers.dev/?url={url}"
 
-    response = requests.get(api_url)
     try:
+        response = requests.get(api_url, timeout=15)
         result = response.json()
-        data = result["result"]
-    except Exception as e:
-        f = f"Eʀʀᴏʀ :\n{e}"
-        try:
-            await a.edit(f)
-        except Exception:
-            await message.reply_text(f)
-            return await app.send_message(LOGGER_ID, f)
-        return await app.send_message(LOGGER_ID, f)
-    if not result["error"]:
-        video_url = data["url"]
-        duration = data["duration"]
-        quality = data["quality"]
-        type = data["extension"]
-        size = data["formattedSize"]
-        caption = f"Dᴜʀᴀᴛɪᴏɴ : {duration}\nQᴜᴀʟɪᴛʏ : {quality}\nTʏᴘᴇ : {type}\nSɪᴢᴇ : {size}"
-        await a.delete()
+        data = result.get("result")
+        if not data or result.get("error"):
+            return await a.edit("<blockquote>❌ <b>ғᴀɪʟᴇᴅ ᴛᴏ ᴅᴏᴡɴʟᴏᴀᴅ ʀᴇᴇʟ. ᴘʟᴇᴀsᴇ ᴄʜᴇᴄᴋ ᴛʜᴇ ʟɪɴᴋ ᴏʀ ᴛʀʏ ᴀɢᴀɪɴ.</b></blockquote>")
+        
+        video_url = data.get("url")
+        if not video_url:
+            return await a.edit("<blockquote>❌ <b>ɴᴏ ᴅᴏᴡɴʟᴏᴀᴅ ᴜʀʟ ғᴏᴜɴᴅ ғᴏʀ ᴛʜɪs ʀᴇᴇʟ.</b></blockquote>")
+
+        duration = data.get("duration", "N/A")
+        quality = data.get("quality", "HD")
+        type = data.get("extension", "mp4")
+        size = data.get("formattedSize", "N/A")
+        caption = (
+            f"<blockquote>🎬 <b>ɪɴsᴛᴀɢʀᴀᴍ ʀᴇᴇʟ</b>\n\n"
+            f"<b>⏱️ ᴅᴜʀᴀᴛɪᴏɴ :</b> <code>{duration}</code>\n"
+            f"<b>📊 ǫᴜᴀʟɪᴛʏ :</b> <code>{quality}</code>\n"
+            f"<b>📦 sɪᴢᴇ :</b> <code>{size}</code>\n\n"
+            f"❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » @Notty_Bots</blockquote>"
+        )
         await message.reply_video(video_url, caption=caption)
-    else:
+        await a.delete()
+    except Exception as e:
+        err_msg = f"<blockquote>❌ <b>ᴇʀʀᴏʀ:</b> <code>{e}</code></blockquote>"
         try:
-            return await a.edit("Fᴀɪʟᴇᴅ ᴛᴏ ᴅᴏᴡɴʟᴏᴀᴅ ʀᴇᴇʟ")
+            await a.edit(err_msg)
         except Exception:
-            return await message.reply_text("Fᴀɪʟᴇᴅ ᴛᴏ ᴅᴏᴡɴʟᴏᴀᴅ ʀᴇᴇʟ")
+            await message.reply_text(err_msg)
 
 
 MODULE = "Rᴇᴇʟ"

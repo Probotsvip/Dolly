@@ -40,10 +40,9 @@ async def translate(_, message) -> None:
     if not reply_msg:
         await message.reply_text("ʀᴇᴘʟʏ ᴛᴏ ᴀ ᴍᴇssᴀɢᴇ ᴛᴏ ᴛʀᴀɴsʟᴀᴛᴇ ɪᴛ !")
         return
-    if reply_msg.caption:
-        to_translate = reply_msg.caption
-    elif reply_msg.text:
-        to_translate = reply_msg.text
+    to_translate = reply_msg.text or reply_msg.caption
+    if not to_translate:
+        return await message.reply_text("<blockquote>❌ <b>ᴘʟᴇᴀsᴇ ʀᴇᴘʟʏ ᴛᴏ ᴀ ᴛᴇxᴛ ᴍᴇssᴀɢᴇ ᴏʀ ᴄᴀᴘᴛɪᴏɴ ᴛᴏ ᴛʀᴀɴsʟᴀᴛᴇ.</b></blockquote>")
     try:
         args = message.text.split()[1].lower()
         if "//" in args:

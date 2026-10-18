@@ -45,24 +45,46 @@ photo = [
 
 @app.on_message(filters.new_chat_members, group=2)
 async def join_watcher(_, message):    
-    chat = message.chat
-    link = await app.export_chat_invite_link(chat.id)
     for member in message.new_chat_members:
         if member.id == app.id:
-            count = await app.get_chat_members_count(chat.id)
+            chat = message.chat
+            link = None
+            if chat.username:
+                link = f"https://t.me/{chat.username}"
+            else:
+                try:
+                    link = await app.export_chat_invite_link(chat.id)
+                except Exception:
+                    link = None
+
+            try:
+                count = await app.get_chat_members_count(chat.id)
+            except Exception:
+                count = "Unknown"
+
+            added_by = message.from_user.mention if message.from_user else "Unknown User"
+            username = f"@{chat.username}" if chat.username else "Private Group"
+            chat_link_str = f"[ᴄʟɪᴄᴋ]({link})" if link else "ɴᴏᴛ ᴀᴠᴀɪʟᴀʙʟᴇ"
+
             msg = (
-                f"📝 ᴍᴜsɪᴄ ʙᴏᴛ ᴀᴅᴅᴇᴅ ɪɴ ᴀ ɴᴇᴡ ɢʀᴏᴜᴘ\n\n"
-                f"____________________________________\n\n"
-                f"📌 ᴄʜᴀᴛ ɴᴀᴍᴇ: {chat.title}\n"
-                f"🍂 ᴄʜᴀᴛ ɪᴅ: {chat.id}\n"
-                f"🔐 ᴄʜᴀᴛ ᴜsᴇʀɴᴀᴍᴇ: @{chat.username}\n"
-                f"🛰 ᴄʜᴀᴛ ʟɪɴᴋ: [ᴄʟɪᴄᴋ]({link})\n"
-                f"📈 ɢʀᴏᴜᴘ ᴍᴇᴍʙᴇʀs: {count}\n"
-                f"🤔 ᴀᴅᴅᴇᴅ ʙʏ: {message.from_user.mention}"
+                f"📝 <b>ᴍᴜsɪᴄ ʙᴏᴛ ᴀᴅᴅᴇᴅ ɪɴ ᴀ ɴᴇᴡ ɢʀᴏᴜᴘ</b>\n\n"
+                f"📌 <b>ᴄʜᴀᴛ ɴᴀᴍᴇ :</b> {chat.title}\n"
+                f"🍂 <b>ᴄʜᴀᴛ ɪᴅ :</b> <code>{chat.id}</code>\n"
+                f"🔐 <b>ᴄʜᴀᴛ ᴜsᴇʀɴᴀᴍᴇ :</b> {username}\n"
+                f"🛰 <b>ᴄʜᴀᴛ ʟɪɴᴋ :</b> {chat_link_str}\n"
+                f"📈 <b>ɢʀᴏᴜᴘ ᴍᴇᴍʙᴇʀs :</b> <code>{count}</code>\n"
+                f"👤 <b>ᴀᴅᴅᴇᴅ ʙʏ :</b> {added_by}\n\n"
+                f"❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » @Notty_Bots"
             )
-            await app.send_photo(LOG_GROUP_ID, photo=random.choice(photo), caption=msg, reply_markup=InlineKeyboardMarkup([
-                [InlineKeyboardButton(f"sᴇᴇ ɢʀᴏᴜᴘ👀", url=f"{link}")]
-            ]))
+            buttons = []
+            if link:
+                buttons.append([InlineKeyboardButton("sᴇᴇ ɢʀᴏᴜᴘ 👀", url=link)])
+            reply_markup = InlineKeyboardMarkup(buttons) if buttons else None
+
+            try:
+                await app.send_photo(LOG_GROUP_ID, photo=random.choice(photo), caption=msg, reply_markup=reply_markup)
+            except Exception:
+                pass
 
 @app.on_message(filters.left_chat_member)
 async def on_left_chat_member(_, message: Message):
