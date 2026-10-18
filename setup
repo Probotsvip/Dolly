@@ -76,7 +76,7 @@ packages(){
 			pprint "SUCCESS.\n\n" "cgreen"
 		else
 			pprint "FAIL.\n\n" "cred"
-			pprint "You need to install ffmpeg manually in order to deploy AnonXMusic, exiting...\n" "cblue"
+			pprint "You need to install ffmpeg manually in order to deploy Dolly Music, exiting...\n" "cblue"
 			exit 1
 		fi
 	fi
@@ -119,7 +119,7 @@ update
 packages
 node
 installation
-pprint "\n\n\n\n\nDAXXMUSIC Installation Completed !" "cgreen"
+pprint "\n\n\n\n\nDOLLY MUSIC Installation Completed !" "cgreen"
 sleep 1
 clear
 
