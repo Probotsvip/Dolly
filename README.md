@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Pyrogram](https://img.shields.io/badge/Pyrogram-v2.0-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://docs.pyrogram.org/)
 [![PyTgCalls](https://img.shields.io/badge/PyTgCalls-Client-FF4500?style=for-the-badge&logo=webrtc&logoColor=white)](https://pytgcalls.github.io/)
-[![License](https://img.shields.io/badge/License-MIT-success?style=for-the-badge&logo=open-source-initiative&logoColor=white)](./LICENSE)
+[![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red?style=for-the-badge&logo=lock&logoColor=white)](./LICENSE)
 [![Channel](https://img.shields.io/badge/Updates-Notty%20Bots-0088cc?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Notty_Bots)
 
 <br/>
@@ -224,14 +224,14 @@ docker update --restart=always dolly-music
         <img src="https://img.shields.io/badge/Powered%20By-Notty%20Bots-0088cc?style=for-the-badge&logo=telegram&logoColor=white" height="40"/>
       </a>
       <br/>
-      <b>Official Channel:</b> <a href="https://t.me/Notty_Bots">@Notty_Bots</a>
+      <b>Brand / Network:</b> <a href="https://t.me/Notty_Bots">@Notty_Bots</a>
     </td>
     <td align="center" style="border: none; padding: 20px;">
       <a href="https://t.me/INNOCENT_FUCKER">
-        <img src="https://img.shields.io/badge/Lead%20Coder-INNOCENT%20FUCKER-ff007f?style=for-the-badge&logo=telegram&logoColor=white" height="40"/>
+        <img src="https://img.shields.io/badge/Created%20By-Jay-ff007f?style=for-the-badge&logo=telegram&logoColor=white" height="40"/>
       </a>
       <br/>
-      <b>Lead Developer:</b> <a href="https://t.me/INNOCENT_FUCKER">@INNOCENT_FUCKER</a>
+      <b>Author & Developer:</b> <a href="https://t.me/INNOCENT_FUCKER">Jay (@INNOCENT_FUCKER)</a>
     </td>
     <td align="center" style="border: none; padding: 20px;">
       <a href="https://t.me/NottyBotsSupport">
@@ -245,12 +245,14 @@ docker update --restart=always dolly-music
 
 <br/>
 
-**Crafted with ❤️ by [Notty Bots](https://t.me/Notty_Bots) & [INNOCENT FUCKER](https://t.me/INNOCENT_FUCKER)**
+**Created & Developed by [Jay](https://t.me/INNOCENT_FUCKER) (@INNOCENT_FUCKER) | Powered by [Notty Bots](https://t.me/Notty_Bots) (@Notty_Bots)**
 
 ---
 
-### 📄 License
-This project is open-source and released under the [MIT License](./LICENSE).  
-Copyright © 2026 **Notty Bots** & **INNOCENT FUCKER**. All rights reserved.
+### 📄 License: All Rights Reserved
+All Rights Reserved. Copyright © 2026 Jay (@INNOCENT_FUCKER).  
+Source is visible for viewing and learning only. No copying, redistribution, rebranding, or commercial use without written permission.
+
+See the full [LICENSE](./LICENSE) for terms and restrictions.
 
 </div>

@@ -1,9 +1,29 @@
+# ============================================================================
+# Copyright © 2026 Jay (@INNOCENT_FUCKER)
+# Brand / Network: Notty Bots (@Notty_Bots)
 #
-# Copyright (C) 2026 Notty-Bots <https://t.me/Notty_Bots>
-# Coded by: INNOCENT FUCKER <https://t.me/INNOCENT_FUCKER>
-# All rights reserved.
+# Created & Developed by: Jay | https://t.me/INNOCENT_FUCKER
+# Official Channel: https://t.me/Notty_Bots
 #
+# This source code is proprietary and made publicly visible for viewing
+# and learning purposes only. All rights reserved.
+#
+# You may NOT, without prior written permission from the author:
+#   - Copy, redistribute, republish, or resell this code (in whole or part)
+#   - Rebrand it or present it as your own work
+#   - Remove, edit, hide, or replace these author/brand credits
+#   - Use it in any commercial or public bot/service
+#
+# Any permitted use or modification must retain this notice and the
+# original author/brand credits in every file.
+#
+# Violation may result in DMCA takedown and legal action.
+#
+# Created by Jay | @INNOCENT_FUCKER
+# Powered by Notty Bots | @Notty_Bots
+# ============================================================================
 
+import os
 from motor.motor_asyncio import AsyncIOMotorClient as _mongo_client_
 from pymongo import MongoClient
 from pyrogram import Client
@@ -12,7 +32,7 @@ import config
 
 from ..logging import LOGGER
 
-TEMP_MONGODB = "mongodb+srv://PurviBots:PublicMongo@cluster0.gy2adez.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
+TEMP_MONGODB = os.getenv("TEMP_MONGODB", "")
 
 if config.MONGO_DB_URI is None:
     LOGGER(__name__).warning(
@@ -37,3 +57,9 @@ else:
     _mongo_sync_ = MongoClient(config.MONGO_DB_URI)
     mongodb = _mongo_async_.Yukki
     pymongodb = _mongo_sync_.Yukki
+
+# ============================================================================
+# End of file | © 2026 Jay (@INNOCENT_FUCKER) | Notty Bots (@Notty_Bots)
+# Unauthorized copying, rebranding or removal of credits is prohibited.
+# https://t.me/Notty_Bots
+# ============================================================================

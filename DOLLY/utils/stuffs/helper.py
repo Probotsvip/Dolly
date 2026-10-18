@@ -1,8 +1,27 @@
+# ============================================================================
+# Copyright © 2026 Jay (@INNOCENT_FUCKER)
+# Brand / Network: Notty Bots (@Notty_Bots)
 #
-# Copyright (C) 2026 Notty-Bots <https://t.me/Notty_Bots>
-# Coded by: INNOCENT FUCKER <https://t.me/INNOCENT_FUCKER>
-# All rights reserved.
+# Created & Developed by: Jay | https://t.me/INNOCENT_FUCKER
+# Official Channel: https://t.me/Notty_Bots
 #
+# This source code is proprietary and made publicly visible for viewing
+# and learning purposes only. All rights reserved.
+#
+# You may NOT, without prior written permission from the author:
+#   - Copy, redistribute, republish, or resell this code (in whole or part)
+#   - Rebrand it or present it as your own work
+#   - Remove, edit, hide, or replace these author/brand credits
+#   - Use it in any commercial or public bot/service
+#
+# Any permitted use or modification must retain this notice and the
+# original author/brand credits in every file.
+#
+# Violation may result in DMCA takedown and legal action.
+#
+# Created by Jay | @INNOCENT_FUCKER
+# Powered by Notty Bots | @Notty_Bots
+# ============================================================================
 
 class Helper(object):
     HELP_M = """<blockquote><b>❖ ᴍᴏʀᴇ ғᴇᴀᴛᴜʀᴇs & ᴛᴏᴏʟs</b></blockquote>
@@ -134,3 +153,9 @@ class Helper(object):
 <blockquote>❍ /cm cancel : <b>ᴄᴀɴᴄᴇʟ ᴛʜᴇ ᴀᴄᴛɪᴠᴇ ᴄʜᴀʟʟᴇɴɢᴇ.</b></blockquote>
 <blockquote>🏆 <b>sᴄᴏʀɪɴɢ (ᴍᴀx 8 ᴛʀɪᴇs):</b> 1st: 100 • 2nd: 90 • 3rd: 80 • 4th: 70 • 5th: 60 • 6th: 50 • 7th: 40 • 8th: 30</blockquote>
 <blockquote>❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » <a href="https://t.me/Notty_Bots">ɴᴏᴛᴛʏ ʙᴏᴛs</a></blockquote>"""
+
+# ============================================================================
+# End of file | © 2026 Jay (@INNOCENT_FUCKER) | Notty Bots (@Notty_Bots)
+# Unauthorized copying, rebranding or removal of credits is prohibited.
+# https://t.me/Notty_Bots
+# ============================================================================

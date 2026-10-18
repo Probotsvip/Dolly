@@ -1,8 +1,27 @@
+# ============================================================================
+# Copyright © 2026 Jay (@INNOCENT_FUCKER)
+# Brand / Network: Notty Bots (@Notty_Bots)
 #
-# Copyright (C) 2026 Notty-Bots <https://t.me/Notty_Bots>
-# Coded by: INNOCENT FUCKER <https://t.me/INNOCENT_FUCKER>
-# All rights reserved.
+# Created & Developed by: Jay | https://t.me/INNOCENT_FUCKER
+# Official Channel: https://t.me/Notty_Bots
 #
+# This source code is proprietary and made publicly visible for viewing
+# and learning purposes only. All rights reserved.
+#
+# You may NOT, without prior written permission from the author:
+#   - Copy, redistribute, republish, or resell this code (in whole or part)
+#   - Rebrand it or present it as your own work
+#   - Remove, edit, hide, or replace these author/brand credits
+#   - Use it in any commercial or public bot/service
+#
+# Any permitted use or modification must retain this notice and the
+# original author/brand credits in every file.
+#
+# Violation may result in DMCA takedown and legal action.
+#
+# Created by Jay | @INNOCENT_FUCKER
+# Powered by Notty Bots | @Notty_Bots
+# ============================================================================
 
 import os
 import re
@@ -11,6 +30,10 @@ from dotenv import load_dotenv
 from pyrogram import filters
 
 load_dotenv()
+
+__author__ = "Jay (@INNOCENT_FUCKER)"
+__brand__ = "Notty Bots (@Notty_Bots)"
+
 # ===============================================
 
 API_ID = int(getenv("API_ID", None))
@@ -19,7 +42,7 @@ BOT_TOKEN = getenv("BOT_TOKEN", None)
 
 # ===============================================
 
-OWNER_ID = int(getenv("OWNER_ID", 6421770811))
+OWNER_ID = int(getenv("OWNER_ID", "6421770811"))
 OWNER_USERNAME = getenv("OWNER_USERNAME", "Notty_Bots")
 LOGGER_ID = int(getenv("LOGGER_ID", None))
 
@@ -55,7 +78,7 @@ AUTO_LEAVING_ASSISTANT = bool(getenv("AUTO_LEAVING_ASSISTANT", False))
 
 # ===============================================
 NOTTY_API_URL = getenv("API_URL", 'https://nottybots.dev') #youtube song url
-NOTTY_API_KEY = getenv("NOTTY_API_KEY", "ntapi_CNE2ZErEW8kEZ2Z-AS-NNR-Ekk6DkKFe-HuenqOtmfg")
+NOTTY_API_KEY = getenv("NOTTY_API_KEY", "")
 DOWNLOAD_DIR = getenv("DOWNLOAD_DIR", "/root/nottybots/ytapi/downloads")
 
 
@@ -118,3 +141,9 @@ if SUPPORT_CHANNEL and not re.match("(?:http|https)://", SUPPORT_CHANNEL):
 if SUPPORT_CHAT and not re.match("(?:http|https)://", SUPPORT_CHAT):
     raise SystemExit("[ERROR] - Invalid SUPPORT_CHAT URL. Must start with https://")
 # ===============================================
+
+# ============================================================================
+# End of file | © 2026 Jay (@INNOCENT_FUCKER) | Notty Bots (@Notty_Bots)
+# Unauthorized copying, rebranding or removal of credits is prohibited.
+# https://t.me/Notty_Bots
+# ============================================================================
