@@ -38,7 +38,11 @@ from DOLLY import app
 from DOLLY.core.userbot import assistants
 from DOLLY.misc import SUDOERS, mongodb
 from DOLLY.plugins import ALL_MODULES
-from DOLLY.utils.database import get_served_chats, get_served_users, get_sudoers
+from DOLLY.utils.database import (
+    get_served_chats_count,
+    get_served_users_count,
+    get_sudoers,
+)
 from DOLLY.utils.decorators.language import language, languageCB
 from DOLLY.utils.inline.stats import back_stats_buttons, stats_buttons
 from config import BANNED_USERS
@@ -89,8 +93,8 @@ async def overall_stats(client, CallbackQuery, _):
             await CallbackQuery.edit_message_text(_["gstats_1"].format(app.mention))
         except Exception:
             pass
-    served_chats = len(await get_served_chats())
-    served_users = len(await get_served_users())
+    served_chats = await get_served_chats_count()
+    served_users = await get_served_users_count()
     text = _["gstats_3"].format(
         app.mention,
         len(assistants),
@@ -146,8 +150,8 @@ async def bot_stats(client, CallbackQuery, _):
     call = await mongodb.command("dbstats")
     datasize = call["dataSize"] / 1024
     storage = call["storageSize"] / 1024
-    served_chats = len(await get_served_chats())
-    served_users = len(await get_served_users())
+    served_chats = await get_served_chats_count()
+    served_users = await get_served_users_count()
     text = _["gstats_5"].format(
         app.mention,
         len(ALL_MODULES),

@@ -23,6 +23,7 @@
 # Powered by Notty Bots | @Notty_Bots
 # ============================================================================
 
+import asyncio
 import re
 import requests
 from pyrogram import filters
@@ -49,7 +50,7 @@ async def download_instagram_video(client, message):
     api_url = f"https://insta-dl.hazex.workers.dev/?url={url}"
 
     try:
-        response = requests.get(api_url, timeout=15)
+        response = await asyncio.to_thread(requests.get, api_url, timeout=15)
         result = response.json()
         data = result.get("result")
         if not data or result.get("error"):

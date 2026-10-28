@@ -25,7 +25,6 @@
 
 import os
 from motor.motor_asyncio import AsyncIOMotorClient as _mongo_client_
-from pymongo import MongoClient
 from pyrogram import Client
 
 import config
@@ -49,14 +48,12 @@ if config.MONGO_DB_URI is None:
     username = info.username
     temp_client.stop()
     _mongo_async_ = _mongo_client_(TEMP_MONGODB)
-    _mongo_sync_ = MongoClient(TEMP_MONGODB)
     mongodb = _mongo_async_[username]
-    pymongodb = _mongo_sync_[username]
+    pymongodb = None
 else:
     _mongo_async_ = _mongo_client_(config.MONGO_DB_URI)
-    _mongo_sync_ = MongoClient(config.MONGO_DB_URI)
     mongodb = _mongo_async_.Yukki
-    pymongodb = _mongo_sync_.Yukki
+    pymongodb = None
 
 # ============================================================================
 # End of file | © 2026 Jay (@INNOCENT_FUCKER) | Notty Bots (@Notty_Bots)

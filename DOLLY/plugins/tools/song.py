@@ -35,6 +35,7 @@ from youtube_search import YoutubeSearch
 import config
 from DOLLY import app
 from DOLLY.platforms.Youtube import get_local_media_path, _video_source
+from DOLLY.utils.formatters import safe_delete
 
 
 def time_to_seconds(time_str: str) -> int:
@@ -55,7 +56,7 @@ async def song_download(client, message: Message):
         )
 
     try:
-        asyncio.create_task(message.delete())
+        asyncio.create_task(safe_delete(message))
     except Exception:
         pass
 

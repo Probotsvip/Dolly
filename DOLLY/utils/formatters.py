@@ -89,6 +89,16 @@ def download_file(vidid, audio=True, num_threads=10):
 
 
 
+async def safe_delete(message):
+    """Safely delete a message without raising unhandled Task exceptions if forbidden or deleted."""
+    if not message:
+        return
+    try:
+        await message.delete()
+    except Exception:
+        pass
+
+
 def get_readable_time(seconds: int) -> str:
     count = 0
     ping_time = ""

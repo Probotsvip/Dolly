@@ -54,8 +54,8 @@ async def auto_leave():
                                 and i.chat.id != -1001465277194
                                 and i.chat.id != -1002120144597
                             ):
-                                if left == 20:
-                                    continue
+                                if left >= 20:
+                                    break
                                 if not await is_active_chat(i.chat.id):
                                     try:
                                         await client.leave_chat(i.chat.id)

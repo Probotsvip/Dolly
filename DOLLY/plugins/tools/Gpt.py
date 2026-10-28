@@ -23,6 +23,7 @@
 # Powered by Notty Bots | @Notty_Bots
 # ============================================================================
 
+import asyncio
 from config import BANNED_USERS
 from pyrogram import filters
 from pyrogram.enums import ChatAction
@@ -45,7 +46,7 @@ async def chatgpt_chat(bot, message):
 
     await bot.send_chat_action(message.chat.id, ChatAction.TYPING)
     try:
-        response = api.chatgpt(user_input)
+        response = await asyncio.to_thread(api.chatgpt, user_input)
         if isinstance(response, dict):
             reply_text = response.get("results") or response.get("response") or str(response)
         else:
@@ -60,7 +61,7 @@ async def advice_handler(bot, message):
     import requests
     await bot.send_chat_action(message.chat.id, ChatAction.TYPING)
     try:
-        res = requests.get("https://api.adviceslip.com/advice", timeout=5).json()
+        res = await asyncio.to_thread(lambda: requests.get("https://api.adviceslip.com/advice", timeout=5).json())
         advice = res.get("slip", {}).get("advice", "Always believe in yourself!")
         await message.reply_text(
             f"<blockquote>💡 <b>ʀᴀɴᴅᴏᴍ ᴀᴅᴠɪᴄᴇ</b>\n\n<i>\"{advice}\"</i>\n\n❖ <b>ᴘᴏᴡᴇʀᴇᴅ ʙʏ</b> » @Notty_Bots</blockquote>"

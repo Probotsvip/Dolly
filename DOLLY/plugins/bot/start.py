@@ -35,7 +35,7 @@ import config
 from DOLLY import app
 from DOLLY.misc import _boot_
 from DOLLY.plugins.sudo.sudoers import sudoers_list
-from DOLLY.utils.database import get_served_chats, get_served_users, get_sudoers
+from DOLLY.utils.database import get_sudoers
 from DOLLY.utils import bot_sys_stats
 from DOLLY.utils.database import (
     add_served_chat,

@@ -33,7 +33,7 @@ from DOLLY import LOGGER, app, userbot
 from DOLLY.core.call import NOTTY
 from DOLLY.misc import sudo
 from DOLLY.plugins import ALL_MODULES
-from DOLLY.utils.database import get_banned_users, get_gbanned
+from DOLLY.utils.database import get_banned_users, get_gbanned, init_db_indexes
 from config import BANNED_USERS
 
 
@@ -50,6 +50,7 @@ async def init():
         )
 
     await sudo()
+    asyncio.create_task(init_db_indexes())
     try:
         users = await get_gbanned()
         for user_id in users:

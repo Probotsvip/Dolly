@@ -23,6 +23,7 @@
 # Powered by Notty Bots | @Notty_Bots
 # ============================================================================
 
+import asyncio
 from pyrogram import Client, filters
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 import requests
@@ -40,7 +41,7 @@ async def all_repo_command(client, message):
             github_username = message.command[1]
 
             # Fetch information about all repositories of the GitHub user
-            repo_info = get_all_repository_info(github_username)
+            repo_info = await asyncio.to_thread(get_all_repository_info, github_username)
 
             # Split repository info into smaller chunks
             chunked_repo_info = chunk_string(repo_info, 4000)  # Split into chunks of 4000 characters

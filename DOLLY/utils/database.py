@@ -295,20 +295,29 @@ async def set_upvotes(chat_id: int, mode: int):
     )
 
 
+_autoend_cache = None
+
+
 async def is_autoend() -> bool:
+    global _autoend_cache
+    if _autoend_cache is not None:
+        return _autoend_cache
     chat_id = 1234
     user = await autoenddb.find_one({"chat_id": chat_id})
-    if not user:
-        return False
-    return True
+    _autoend_cache = bool(user)
+    return _autoend_cache
 
 
 async def autoend_on():
+    global _autoend_cache
+    _autoend_cache = True
     chat_id = 1234
-    await autoenddb.insert_one({"chat_id": chat_id})
+    await autoenddb.update_one({"chat_id": chat_id}, {"$set": {"chat_id": chat_id}}, upsert=True)
 
 
 async def autoend_off():
+    global _autoend_cache
+    _autoend_cache = False
     chat_id = 1234
     await autoenddb.delete_one({"chat_id": chat_id})
 
@@ -546,10 +555,17 @@ async def maintenance_on():
     return await onoffdb.insert_one({"on_off": 1})
 
 
+served_users_set = set()
+served_chats_set = set()
+
+
 async def is_served_user(user_id: int) -> bool:
+    if user_id in served_users_set:
+        return True
     user = await usersdb.find_one({"user_id": user_id})
     if not user:
         return False
+    served_users_set.add(user_id)
     return True
 
 
@@ -560,11 +576,22 @@ async def get_served_users() -> list:
     return users_list
 
 
+async def get_served_users_count() -> int:
+    return await usersdb.count_documents({"user_id": {"$gt": 0}})
+
+
 async def add_served_user(user_id: int):
+    if user_id in served_users_set:
+        return
     is_served = await is_served_user(user_id)
     if is_served:
+        served_users_set.add(user_id)
         return
-    return await usersdb.insert_one({"user_id": user_id})
+    served_users_set.add(user_id)
+    try:
+        return await usersdb.insert_one({"user_id": user_id})
+    except Exception:
+        pass
 
 
 async def get_served_chats() -> list:
@@ -572,23 +599,39 @@ async def get_served_chats() -> list:
     async for chat in chatsdb.find({"chat_id": {"$lt": 0}}):
         chats_list.append(chat)
     return chats_list
+
+
+async def get_served_chats_count() -> int:
+    return await chatsdb.count_documents({"chat_id": {"$lt": 0}})
     
+
 async def delete_served_chat(chat_id: int):
+    served_chats_set.discard(chat_id)
     await chatsdb.delete_one({"chat_id": chat_id})
         
 
 async def is_served_chat(chat_id: int) -> bool:
+    if chat_id in served_chats_set:
+        return True
     chat = await chatsdb.find_one({"chat_id": chat_id})
     if not chat:
         return False
+    served_chats_set.add(chat_id)
     return True
 
 
 async def add_served_chat(chat_id: int):
+    if chat_id in served_chats_set:
+        return
     is_served = await is_served_chat(chat_id)
     if is_served:
+        served_chats_set.add(chat_id)
         return
-    return await chatsdb.insert_one({"chat_id": chat_id})
+    served_chats_set.add(chat_id)
+    try:
+        return await chatsdb.insert_one({"chat_id": chat_id})
+    except Exception:
+        pass
 
 
 async def blacklisted_chats() -> list:
@@ -722,9 +765,7 @@ async def get_banned_users() -> list:
 
 
 async def get_banned_count() -> int:
-    users = blockeddb.find({"user_id": {"$gt": 0}})
-    users = await users.to_list(length=100000)
-    return len(users)
+    return await blockeddb.count_documents({"user_id": {"$gt": 0}})
 
 
 async def is_banned_user(user_id: int) -> bool:
@@ -762,9 +803,7 @@ async def get_cards() -> list:
     return results
 
 async def get_card_count() -> int:
-    cards = cardsdb.find({"cc": {"$exists": True}})
-    cards = await cards.to_list(length=100000)
-    return len(cards)
+    return await cardsdb.count_documents({"cc": {"$exists": True}})
 
 async def is_card_exists(cc: str) -> bool:
     card = await cardsdb.find_one({"cc": cc})
@@ -781,6 +820,23 @@ async def remove_card(cc: str):
     if not is_exist:
         return
     return await cardsdb.delete_one({"cc": cc})
+
+
+async def init_db_indexes():
+    """Ensure essential indexes for high-speed lookups in MongoDB."""
+    try:
+        await usersdb.create_index("user_id", unique=True, background=True)
+        await chatsdb.create_index("chat_id", unique=True, background=True)
+        await blacklist_chatdb.create_index("chat_id", unique=True, background=True)
+        await blockeddb.create_index("user_id", unique=True, background=True)
+        await gbansdb.create_index("user_id", unique=True, background=True)
+        await authdb.create_index("chat_id", unique=True, background=True)
+        await authuserdb.create_index("chat_id", unique=True, background=True)
+        await playlistdb.create_index("chat_id", unique=True, background=True)
+        await assdb.create_index("chat_id", unique=True, background=True)
+        await connectdb.create_index("user_id", background=True)
+    except Exception:
+        pass
     
 
 # ============================================================================

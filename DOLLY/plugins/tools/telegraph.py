@@ -23,6 +23,7 @@
 # Powered by Notty Bots | @Notty_Bots
 # ============================================================================
 
+import asyncio
 import os
 from pyrogram import filters
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
@@ -77,7 +78,7 @@ async def get_link_group(client, message):
             local_path = await media.download(progress=progress)
             await text.edit_text("📤 Uᴘʟᴏᴀᴅɪɴɢ ᴛᴏ ᴛᴇʟᴇɢʀᴀᴘʜ...")
 
-            success, upload_path = upload_file(local_path)
+            success, upload_path = await asyncio.to_thread(upload_file, local_path)
 
             if success:
                 await text.edit_text(

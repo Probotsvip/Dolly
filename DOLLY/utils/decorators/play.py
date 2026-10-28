@@ -46,6 +46,7 @@ from DOLLY.utils.database import (
     is_maintenance,
 )
 from DOLLY.utils.inline import botplaylist_markup
+from DOLLY.utils.formatters import safe_delete
 from config import PLAYLIST_IMG_URL, SUPPORT_CHAT, adminlist
 from strings import get_string
 
@@ -78,7 +79,7 @@ def PlayWrapper(command):
                 )
 
         try:
-            asyncio.create_task(message.delete())
+            asyncio.create_task(safe_delete(message))
         except:
             pass
 

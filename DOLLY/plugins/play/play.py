@@ -39,7 +39,7 @@ from DOLLY.utils.channelplay import get_channeplayCB
 from DOLLY.utils.decorators.language import languageCB
 from DOLLY.utils.decorators.play import PlayWrapper
 from DOLLY.utils.database import is_served_user
-from DOLLY.utils.formatters import formats
+from DOLLY.utils.formatters import formats, safe_delete
 from DOLLY.utils.inline import (
     botplaylist_markup,
     livestream_markup,
@@ -414,7 +414,7 @@ async def play_commnd(
             ex_type = type(e).__name__
             err = e if ex_type == "AssistantErr" else _["general_2"].format(ex_type)
         try:
-            asyncio.create_task(mystic.delete())
+            asyncio.create_task(safe_delete(mystic))
         except Exception:
             pass
         return await play_logs(message, streamtype=streamtype)

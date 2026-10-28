@@ -31,7 +31,7 @@ import random
 import logging
 import aiohttp
 import asyncio
-from typing import Union, Optional
+from typing import Union, Optional, Dict
 from pyrogram.enums import MessageEntityType
 from pyrogram.types import Message
 from py_yt import VideosSearch, Playlist
@@ -43,6 +43,8 @@ import config
 API_URL = getattr(config, "API_URL", None) or getattr(config, "NOTTY_API_URL", "https://nottybots.dev")
 API_KEY = getattr(config, "API_KEY", None) or getattr(config, "NOTTY_API_KEY", "")
 VIDEO_API_URL = getattr(config, "VIDEO_API_URL", API_URL)
+
+_TRACK_CACHE: Dict[str, dict] = {}
 
 
 def _video_source(link: str) -> str:
@@ -130,7 +132,7 @@ async def download_song(link: str):
             async with session.get(download_url, timeout=aiohttp.ClientTimeout(total=300)) as file_response:
                 with open(file_path, 'wb') as f:
                     while True:
-                        chunk = await file_response.content.read(8192)
+                        chunk = await file_response.content.read(65536)
                         if not chunk:
                             break
                         f.write(chunk)
@@ -193,7 +195,7 @@ async def download_video(link: str):
             async with session.get(download_url, timeout=aiohttp.ClientTimeout(total=600)) as file_response:
                 with open(file_path, 'wb') as f:
                     while True:
-                        chunk = await file_response.content.read(8192)
+                        chunk = await file_response.content.read(65536)
                         if not chunk:
                             break
                         f.write(chunk)
@@ -305,20 +307,44 @@ class YouTubeAPI:
         return umm
 
     async def details(self, link: str, videoid: Union[bool, str] = None):
+        vid = videoid if (videoid and isinstance(videoid, str)) else _video_source(link)
+        if vid and vid in _TRACK_CACHE:
+            c = _TRACK_CACHE[vid]
+            return c["title"], c["duration_min"], c["duration_sec"], c["thumb"], c["vidid"]
+
         if videoid:
             link = self.base + link
         if "&" in link:
             link = link.split("&")[0]
         results = VideosSearch(link, limit=1)
-        for result in (await results.next())["result"]:
-            title = result["title"]
-            duration_min = result["duration"]
-            thumbnail = result["thumbnails"][0]["url"].split("?")[0]
-            vidid = result["id"]
+        search_res = (await results.next()).get("result", [])
+        title = "Track"
+        duration_min = "00:00"
+        duration_sec = 0
+        thumbnail = ""
+        vidid = vid or ""
+        for result in search_res:
+            title = result.get("title", "Track")
+            duration_min = result.get("duration", "00:00")
+            thumbs = result.get("thumbnails", [])
+            thumbnail = thumbs[0]["url"].split("?")[0] if thumbs else ""
+            vidid = result.get("id", vidid)
             if str(duration_min) == "None":
                 duration_sec = 0
             else:
                 duration_sec = int(time_to_seconds(duration_min))
+
+        if vidid:
+            _TRACK_CACHE[vidid] = {
+                "title": title,
+                "duration_min": duration_min,
+                "duration_sec": duration_sec,
+                "thumb": thumbnail,
+                "vidid": vidid,
+            }
+            if len(_TRACK_CACHE) > 1000:
+                _TRACK_CACHE.pop(next(iter(_TRACK_CACHE)))
+
         return title, duration_min, duration_sec, thumbnail, vidid
 
     async def title(self, link: str, videoid: Union[bool, str] = None):
@@ -424,6 +450,17 @@ class YouTubeAPI:
             "duration_min": duration_min,
             "thumb": thumbnail,
         }
+        if vidid:
+            _TRACK_CACHE[vidid] = {
+                "title": title,
+                "duration_min": duration_min,
+                "duration_sec": int(time_to_seconds(duration_min)) if str(duration_min) != "None" else 0,
+                "thumb": thumbnail,
+                "link": yturl,
+                "vidid": vidid,
+            }
+            if len(_TRACK_CACHE) > 1000:
+                _TRACK_CACHE.pop(next(iter(_TRACK_CACHE)))
         return track_details, vidid
 
     async def formats(self, link: str, videoid: Union[bool, str] = None):

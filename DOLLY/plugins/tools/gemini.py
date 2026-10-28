@@ -23,6 +23,7 @@
 # Powered by Notty Bots | @Notty_Bots
 # ============================================================================
 
+import asyncio
 import requests
 from MukeshAPI import api
 from pyrogram import filters
@@ -48,7 +49,7 @@ async def gemini_handler(client, message):
             return
 
     try:
-        response = api.gemini(user_input)
+        response = await asyncio.to_thread(api.gemini, user_input)
         await app.send_chat_action(message.chat.id, ChatAction.TYPING)
         x = response["results"]
         if x:

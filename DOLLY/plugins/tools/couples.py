@@ -23,6 +23,7 @@
 # Powered by Notty Bots | @Notty_Bots
 # ============================================================================
 
+import asyncio
 import os 
 import random
 from datetime import datetime 
@@ -35,6 +36,28 @@ from pyrogram.enums import *
 #BOT FILE NAME
 from DOLLY import app as app
 from DOLLY.mongo.couples_db import _get_image, get_couple
+
+def _generate_couple_image(p1, p2, output_path):
+    img1 = Image.open(f"{p1}").resize((437, 437))
+    img2 = Image.open(f"{p2}").resize((437, 437))
+    img = Image.open("DOLLY/assets/cppic.png")
+
+    mask = Image.new('L', img1.size, 0)
+    draw = ImageDraw.Draw(mask) 
+    draw.ellipse((0, 0) + img1.size, fill=255)
+
+    mask1 = Image.new('L', img2.size, 0)
+    draw1 = ImageDraw.Draw(mask1) 
+    draw1.ellipse((0, 0) + img2.size, fill=255)
+
+    img1.putalpha(mask)
+    img2.putalpha(mask1)
+
+    img.paste(img1, (116, 160), img1)
+    img.paste(img2, (789, 160), img2)
+    img.save(output_path)
+    return output_path
+
 
 POLICE = [
     [
@@ -103,32 +126,7 @@ async def ctest(_, message):
          except Exception:
             p2 = "DOLLY/assets/upic.png"
             
-         img1 = Image.open(f"{p1}")
-         img2 = Image.open(f"{p2}")
-
-         img = Image.open("DOLLY/assets/cppic.png")
-
-         img1 = img1.resize((437,437))
-         img2 = img2.resize((437,437))
-
-         mask = Image.new('L', img1.size, 0)
-         draw = ImageDraw.Draw(mask) 
-         draw.ellipse((0, 0) + img1.size, fill=255)
-
-         mask1 = Image.new('L', img2.size, 0)
-         draw = ImageDraw.Draw(mask1) 
-         draw.ellipse((0, 0) + img2.size, fill=255)
-
-
-         img1.putalpha(mask)
-         img2.putalpha(mask1)
-
-         draw = ImageDraw.Draw(img)
-
-         img.paste(img1, (116, 160), img1)
-         img.paste(img2, (789, 160), img2)
-
-         img.save(f'test_{cid}.png')
+         await asyncio.to_thread(_generate_couple_image, p1, p2, f'test_{cid}.png')
     
          TXT = f"""
 **ᴛᴏᴅᴀʏ's ᴄᴏᴜᴘʟᴇ ᴏғ ᴛʜᴇ ᴅᴀʏ :
@@ -141,7 +139,7 @@ async def ctest(_, message):
          await message.reply_photo(f"test_{cid}.png", caption=TXT, reply_markup=InlineKeyboardMarkup(POLICE),
     )
          await msg.delete()
-         a = upload_file(f"test_{cid}.png")
+         a = await asyncio.to_thread(upload_file, f"test_{cid}.png")
          for x in a:
            img = "https://graph.org/" + x
            couple = {"c1_id": c1_id, "c2_id": c2_id}
