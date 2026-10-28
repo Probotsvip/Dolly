@@ -29,27 +29,18 @@ from ..logging import LOGGER
 
 
 def dirr():
-    import time
     for file in os.listdir():
-        if file.endswith((".jpg", ".jpeg", ".png")):
-            try:
-                os.remove(file)
-            except Exception:
-                pass
+        if file.endswith(".jpg"):
+            os.remove(file)
+        elif file.endswith(".jpeg"):
+            os.remove(file)
+        elif file.endswith(".png"):
+            os.remove(file)
 
-    for folder in ("downloads", "cache"):
-        if not os.path.exists(folder):
-            os.mkdir(folder)
-        else:
-            # Clean up temporary files older than 24 hours to keep bot lightweight
-            now = time.time()
-            for f in os.listdir(folder):
-                f_path = os.path.join(folder, f)
-                try:
-                    if os.path.isfile(f_path) and not f.startswith(".") and (now - os.path.getmtime(f_path) > 86400):
-                        os.remove(f_path)
-                except Exception:
-                    pass
+    if "downloads" not in os.listdir():
+        os.mkdir("downloads")
+    if "cache" not in os.listdir():
+        os.mkdir("cache")
 
     LOGGER(__name__).info("Directories Updated.")
 
