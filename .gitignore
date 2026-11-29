@@ -25,6 +25,8 @@ cache/*
 !cache/.gitkeep
 downloads/*
 !downloads/.gitkeep
+DOLLY/downloads/*
+!DOLLY/downloads/.gitkeep
 
 # Python cache & compiled files
 __pycache__/

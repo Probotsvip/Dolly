@@ -22,3 +22,5 @@ cache/*
 !cache/.gitkeep
 downloads/*
 !downloads/.gitkeep
+DOLLY/downloads/*
+!DOLLY/downloads/.gitkeep

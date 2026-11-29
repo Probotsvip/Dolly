@@ -17,7 +17,7 @@
 
 <!-- BADGES ROW -->
 <p align="center">
-  <a href="https://github.com/NottyBots/dollymusic">
+  <a href="https://github.com/Probotsvip/Dolly">
     <img src="https://img.shields.io/badge/Version-2.5.0--Pro-8A2BE2?style=for-the-badge&logo=rocket&logoColor=white" alt="Version"/>
   </a>
   <a href="https://www.python.org/">
@@ -268,8 +268,8 @@ Deploy your own instance of **Dolly Music** in seconds:
 
 | Platform | Deployment Method | Action Button |
 | :---: | :---: | :---: |
-| **Heroku** | Direct Cloud Deploy | <a href="https://dashboard.heroku.com/new?template=https://github.com/NottyBots/dollymusic"><img src="https://img.shields.io/badge/Deploy%20To%20Heroku-79589F?style=for-the-badge&logo=heroku&logoColor=white" height="35"/></a> |
-| **Koyeb** | Git Docker Cloud | <a href="https://app.koyeb.com/deploy?type=git&repository=NottyBots/dollymusic&branch=main"><img src="https://img.shields.io/badge/Deploy%20To%20Koyeb-121212?style=for-the-badge&logo=koyeb&logoColor=white" height="35"/></a> |
+| **Heroku** | Direct Cloud Deploy | <a href="https://dashboard.heroku.com/new?template=https://github.com/Probotsvip/Dolly"><img src="https://img.shields.io/badge/Deploy%20To%20Heroku-79589F?style=for-the-badge&logo=heroku&logoColor=white" height="35"/></a> |
+| **Koyeb** | Git Docker Cloud | <a href="https://app.koyeb.com/deploy?type=git&repository=Probotsvip/Dolly&branch=main"><img src="https://img.shields.io/badge/Deploy%20To%20Koyeb-121212?style=for-the-badge&logo=koyeb&logoColor=white" height="35"/></a> |
 | **Railway** | Cloud Infrastructure | <a href="https://railway.app/new"><img src="https://img.shields.io/badge/Deploy%20To%20Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white" height="35"/></a> |
 | **Render** | Managed Container | <a href="https://render.com"><img src="https://img.shields.io/badge/Deploy%20To%20Render-46E3B7?style=for-the-badge&logo=render&logoColor=black" height="35"/></a> |
 
@@ -289,8 +289,8 @@ sudo apt-get install -y python3-pip ffmpeg git aria2 wget curl tmux python3-venv
 
 ### 2️⃣ Clone The Repository
 ```bash
-git clone https://github.com/NottyBots/dollymusic.git
-cd dollymusic
+git clone https://github.com/Probotsvip/Dolly.git
+cd Dolly
 ```
 
 ### 3️⃣ Create Virtual Environment & Install Dependencies
@@ -327,7 +327,7 @@ For clean, production-grade containerized deployments:
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/NottyBots/dollymusic.git && cd dollymusic
+git clone https://github.com/Probotsvip/Dolly.git && cd Dolly
 
 # 2. Setup your .env file
 cp .env.example .env
